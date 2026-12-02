@@ -798,7 +798,7 @@ button.cl-n{text-align:right;background:none;border:0;padding:0;color:inherit}.c
 .brand .bt{min-width:0;flex:0 1 auto}.brand .save{min-width:0;overflow:hidden;text-overflow:ellipsis}.brand .logout{padding:5px 10px;flex:none}
 .lang{flex:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink);background:none;white-space:nowrap;font-family:inherit}
 .alang{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px}
-.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-2px 0 4px;padding:0 4px;font-size:13px;color:var(--muted)}.opts.multi .qrow{grid-column:1/-1}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-2px 0 4px;padding:0 4px;font-size:13px;color:var(--muted)}.opts.multi .qrow{grid-column:1/-1}.howb{background:none;border:0;color:var(--food);font:inherit;font-size:13px;font-weight:600;padding:2px 0;cursor:pointer;text-decoration:underline}.howv ol,.howv ul{margin:6px 0 12px;padding-inline-start:20px;line-height:1.6}.howv li{margin:4px 0}
 .qrow select{font:inherit;font-size:14px;background:var(--s2);border:1px solid var(--food);border-radius:10px;padding:7px 10px;color:var(--ink)}
 .qrow small{margin-inline-start:auto;font-size:12.5px}
 .pick select.fu{width:100%;font:inherit;font-size:16px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;color:var(--ink)}
@@ -2261,6 +2261,12 @@ function addFood(mid,item){updDay(sel,d=>{const y=d.meals[mid]||{};y.food=[...(y
 function searchHTML(q){const s=(q||"").trim();const hits=s?FOOD.filter(f=>f[0].includes(s)||(window.pgLang==="en"&&pgT(f[0]).toLowerCase().includes(s.toLowerCase()))).slice(0,10):[];
   return hits.map(f=>`<button class="fi" type="button" data-fi="${esc(f[0])}"><b>${esc(f[0])}</b><small>${f[1]} קק״ל · ${f[2]} ג׳ חלבון ל-100 ג׳</small></button>`).join("")||(s?`<div class="hint">לא נמצא. אפשר להוסיף רכיב משלך למטה.</div>`:"")}
 function drawFood(){const m=meals()[sheetMeal],sh=$("sheet");
+  if(SV.type==="how"){const it=((m.groups||[])[SV.g]||{items:[]}).items[SV.i],r=it&&it[3];if(!r){SV=null;return drawSheet()}
+    sh.innerHTML=`<div class="grab"></div><button class="back" type="button" id="svBack">→ ${OXL("חזרה","Back")}</button><h3>${esc(r.t||it[0])}</h3>${r.sub?`<p class="sub">${esc(r.sub)}</p>`:""}<div class="howv">
+    ${(r.ing||[]).length?`<h4>${OXL("מצרכים","Ingredients")}</h4><ul>${r.ing.map(z=>`<li>${esc(z)}</li>`).join("")}</ul>`:""}
+    <h4>${OXL("אופן ההכנה","Method")}</h4><ol>${r.steps.map(z=>`<li>${esc(z)}</li>`).join("")}</ol>
+    ${r.note?`<div class="note-k">${esc(r.note)}</div>`:""}</div>`;
+    $("svBack").onclick=()=>{SV=null;drawSheet();$("sheet").scrollTop=0};return}
   if(SV.type==="ing"||SV.type==="recIng"){const forRec=SV.type==="recIng";
     sh.innerHTML=`<div class="grab"></div><button class="back" type="button" id="svBack">→ חזרה</button><h3>${forRec?"רכיב למתכון":"הוספת רכיב"}</h3><p class="sub">חיפוש ברשימה, ואז כמה גרם</p>
     <input id="fq" type="search" placeholder="למשל: קוטג׳, עדשים, אורז" value="${esc(SV.q||"")}" autocomplete="off">
@@ -2340,7 +2346,7 @@ function drawSheet(){if(SV)return drawFood();const m=meals()[sheetMeal],day=getD
   <label class="photo-btn">${photos[pk]?"החלפת הצילום":"צילום הארוחה"}<input type="file" accept="image/*" id="photoIn"></label>
   ${photos[pk]?`<img class="ph" src="${photos[pk]}" alt="צילום">`:""}
   ${isMixMeal(m)?`<h4>המתכונים שלי <small class="mh">· הכמות מחושבת לארוחה הזו</small></h4>${recList().length?`<div class="opts">${recList().map(([id,r])=>{const g=mixGrams(r,m),t=nut(recPer100(r),g);return optBtn(r.name,`${r.from?"מטל · ":""}${g} ג׳ · ${ri(t.k)} קק״ל · ${ri(t.p)} ג׳ חלבון`,`data-mix="${id}"`,(x.food||[]).some(f=>f.rec===id))}).join("")}</div>`:""}<button class="ghost" type="button" id="mixNew" style="width:100%;margin-top:8px">+ מתכון חדש · כותבים והאפליקציה מחשבת</button>`:""}
-  ${(m.groups||[]).map((g,gi)=>`${g.h?`<h4>${esc(g.h)}${g.multi?` <small class="mh">· אפשר כמה</small>`:""}</h4>`:"<div style='height:12px'></div>"}<div class="opts${g.multi?" multi":""}">${g.items.map((it,ii)=>optBtn(it[0],[it[1],it[2]?(g.multi?`${ri(it[2].k)} קק״ל`:`כ-${ri(it[2].k)} קק״ל · ${ri(it[2].p)} ג׳ חלבון`):""].filter(Boolean).join(" · "),`data-g="${gi}" data-i="${ii}"`,selIdx(sl[gi]).includes(ii))+(selIdx(sl[gi]).includes(ii)?qSel(gi,ii,it,x):"")).join("")}</div>`).join("")}
+  ${(m.groups||[]).map((g,gi)=>`${g.h?`<h4>${esc(g.h)}${g.multi?` <small class="mh">· אפשר כמה</small>`:""}</h4>`:"<div style='height:12px'></div>"}<div class="opts${g.multi?" multi":""}">${g.items.map((it,ii)=>optBtn(it[0],[it[1],it[2]?(g.multi?`${ri(it[2].k)} קק״ל`:`כ-${ri(it[2].k)} קק״ל · ${ri(it[2].p)} ג׳ חלבון`):""].filter(Boolean).join(" · "),`data-g="${gi}" data-i="${ii}"`,selIdx(sl[gi]).includes(ii))+(it[3]&&it[3].steps?`<div class="qrow"><button type="button" class="howb" data-how="${gi}-${ii}">${OXL("איך מכינים · מתכון","How to make it · recipe")}</button></div>`:"")+(selIdx(sl[gi]).includes(ii)?qSel(gi,ii,it,x):"")).join("")}</div>`).join("")}
   ${Object.keys(sl).length&&(m.groups||[]).length>1?`<div class="note-k plate" style="margin-top:12px"><b>הצלחת שלך</b> ${macroLine(sumF(mealItems(m,x)))}</div>`:""}
   ${m.note?`<div class="note-k" style="margin-top:12px">${esc(m.note)}</div>`:""}
   ${m.optional?`<div class="opts" style="margin-top:10px">${optBtn(m.skipText||"לא היה צורך","",`data-skip="1"`,x.skip)}</div>`:""}
@@ -2356,6 +2362,7 @@ function drawSheet(){if(SV)return drawFood();const m=meals()[sheetMeal],day=getD
   $("shClear").onclick=()=>{updDay(sel,d=>{delete d.meals[m.id]});drawSheet()};
   $("other").oninput=ev=>{const v=ev.target.value;updDay(sel,d=>{const y=d.meals[m.id]||{};y.x=v;d.meals[m.id]=y});XAA={};xaDraw()};
   $("other").onchange=()=>{XAA={};analyzeOther(sel,m.id)}}
+$("sheet").addEventListener("click",ev=>{const h=ev.target.closest("[data-how]");if(h&&sheetMeal!==null){const [g,i]=h.dataset.how.split("-").map(Number);SV={type:"how",g,i};drawFood();$("sheet").scrollTop=0;return}});
 $("sheet").addEventListener("click",ev=>{const b=ev.target.closest(".opt");if(!b)return;const m=meals()[sheetMeal];
   const capB=m.cap>0?JSON.stringify(getDay(sel).meals[m.id]||null):null,capK0=m.cap>0?capTot(m,getDay(sel).meals[m.id]):0;let capOver=false;
   if(b.dataset.mix){const id=b.dataset.mix;if(b.getAttribute("aria-pressed")==="true"){updDay(sel,d=>{const y=d.meals[m.id]||{};y.food=(y.food||[]).filter(f=>f.rec!==id);d.meals[m.id]=y});toast("הוסר");drawSheet()}else{SV={type:"portion",id};drawFood();$("sheet").scrollTop=0}return}
