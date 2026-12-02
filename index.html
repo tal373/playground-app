@@ -2323,6 +2323,11 @@ function mealTarget(m,x){const sl=(x&&x.sel)||{},t=[];Object.entries(sl).forEach
 const MTI={k:["קלוריות","#ff8a7a",'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 0-3 .5-5.5.5-8z"/>'],p:["חלבון","#b7a8ff",'<path d="M15.5 4.5a4 4 0 0 1 0 6l-5 5-3-3 5-5a4 4 0 0 1 3-3zM8 14l-3.5 3.5a1.5 1.5 0 1 0 2 2L10 16"/>'],c:["פחמימה","#8cc2ff",'<path d="M12 21V8M12 8c-2-1-3-3-3-5 2 0 3 1 3 3 0-2 1-3 3-3 0 2-1 4-3 5zM12 13c-2-1-4-1-5-3 2-.5 4 0 5 2 1-2 3-2.5 5-2-1 2-3 2-5 3z"/>'],f:["שומן","#7bd389",'<path d="M12 3c3.5 0 6 4.5 6 9.5A6 6 0 0 1 6 12.5C6 7.5 8.5 3 12 3z"/><circle cx="12" cy="14" r="2.5"/>']};
 function mealTiles(m,x){const T=mealTarget(m,x);if(!T||!(T.k>0))return "";const E=sumF(mealItems(m,x));
   return `<div class="mt4">${["p","k","f","c"].map(k=>{const [l,c,ic]=MTI[k],e=E[k],t=T[k],fr=t>0?Math.min(1,e/t):0;return `<div style="--c:${c}"><i><svg viewBox="0 0 24 24">${ic}</svg></i><span><small>${EN_()?{k:"Calories",p:"Protein (g)",c:"Carbs (g)",f:"Fat (g)"}[k]:l+(k==="k"?"":" · ג׳")}</small><b>${ri(e)}<em>/${ri(t)}</em></b><u><s style="width:${ri(fr*100)}%"></s></u></span></div>`}).join("")}</div>`}
+/* per-meal calorie cap (m.cap): the plate can't go over it */
+const capTot=(m,y)=>{y=y||{};const sl={};Object.entries(y.sel||{}).forEach(([g,v])=>{if(m.groups[g]&&!m.groups[g].nocap)sl[g]=v});return sumF(mealItems(m,{sel:sl,q:y.q,m:y.m})).k};
+function capLine(m,x){if(!(m.cap>0)||!Object.entries((x&&x.sel)||{}).some(([g,v])=>selIdx(v).length&&m.groups[g]&&!m.groups[g].nocap))return "";const t=capTot(m,x),o=t>m.cap+1;
+  return `<div class="note-k plate" id="capLn" style="margin:8px 0 4px${o?";border-color:#ff6b6b":""}"><b>${OXL("מכסה לארוחה","Meal cap")}: ${ri(m.cap)} ${OXL("קק״ל","kcal")}</b> · ${OXL("נבחר","Chosen")} ${ri(t)} · ${o?`<b style="color:#ff6b6b">${OXL("חריגה של","Over by")} ${ri(t-m.cap)}</b>`:`${OXL("נשאר","Left")} ${ri(m.cap-t)}`}</div>`}
+const capToast=m=>toast(OXL(`זה עובר את המכסה של ${m.t} (${ri(m.cap)} קק״ל). אפשר להקטין כמות או לבחור משהו אחר`,`That goes over the ${ri(m.cap)} kcal cap for this meal. Lower an amount or pick something else`));
 /* meal sheet */
 let sheetMeal=null;
 function openSheet(i){sheetMeal=i;SV=null;SWP=null;drawSheet();$("scrim").classList.add("open");$("sheet").classList.add("open");$("sheet").scrollTop=0}
@@ -2331,7 +2336,7 @@ $("scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(sheetMeal!==null)closeSheet();if($("player").classList.contains("open"))closePlayer()}});
 const optBtn=(t,d,attrs,on)=>`<button class="opt" type="button" ${attrs} aria-pressed="${!!on}"><span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:""}</span><i class="rd"></i></button>`;
 function drawSheet(){if(SV)return drawFood();const m=meals()[sheetMeal],day=getDay(sel),x=day.meals[m.id]||{},sl=x.sel||{},pk=sel+"-"+m.id;
-  $("sheet").innerHTML=`<div class="grab"></div><h3>${esc(m.t)}</h3><p class="sub">${esc(m.k||"")}</p>${mealTiles(m,x)}
+  $("sheet").innerHTML=`<div class="grab"></div><h3>${esc(m.t)}</h3><p class="sub">${esc(m.k||"")}</p>${mealTiles(m,x)}${capLine(m,x)}
   <label class="photo-btn">${photos[pk]?"החלפת הצילום":"צילום הארוחה"}<input type="file" accept="image/*" id="photoIn"></label>
   ${photos[pk]?`<img class="ph" src="${photos[pk]}" alt="צילום">`:""}
   ${isMixMeal(m)?`<h4>המתכונים שלי <small class="mh">· הכמות מחושבת לארוחה הזו</small></h4>${recList().length?`<div class="opts">${recList().map(([id,r])=>{const g=mixGrams(r,m),t=nut(recPer100(r),g);return optBtn(r.name,`${r.from?"מטל · ":""}${g} ג׳ · ${ri(t.k)} קק״ל · ${ri(t.p)} ג׳ חלבון`,`data-mix="${id}"`,(x.food||[]).some(f=>f.rec===id))}).join("")}</div>`:""}<button class="ghost" type="button" id="mixNew" style="width:100%;margin-top:8px">+ מתכון חדש · כותבים והאפליקציה מחשבת</button>`:""}
@@ -2352,6 +2357,7 @@ function drawSheet(){if(SV)return drawFood();const m=meals()[sheetMeal],day=getD
   $("other").oninput=ev=>{const v=ev.target.value;updDay(sel,d=>{const y=d.meals[m.id]||{};y.x=v;d.meals[m.id]=y});XAA={};xaDraw()};
   $("other").onchange=()=>{XAA={};analyzeOther(sel,m.id)}}
 $("sheet").addEventListener("click",ev=>{const b=ev.target.closest(".opt");if(!b)return;const m=meals()[sheetMeal];
+  const capB=m.cap>0?JSON.stringify(getDay(sel).meals[m.id]||null):null,capK0=m.cap>0?capTot(m,getDay(sel).meals[m.id]):0;let capOver=false;
   if(b.dataset.mix){const id=b.dataset.mix;if(b.getAttribute("aria-pressed")==="true"){updDay(sel,d=>{const y=d.meals[m.id]||{};y.food=(y.food||[]).filter(f=>f.rec!==id);d.meals[m.id]=y});toast("הוסר");drawSheet()}else{SV={type:"portion",id};drawFood();$("sheet").scrollTop=0}return}
   updDay(sel,d=>{const y=d.meals[m.id]||{};y.sel=Object.assign({},y.sel||{});
     if(b.dataset.skip){y.skip=!y.skip;if(y.skip)y.sel={}}
@@ -2360,15 +2366,21 @@ $("sheet").addEventListener("click",ev=>{const b=ev.target.closest(".opt");if(!b
       else if(y.sel[g]===i)delete y.sel[g];else{y.sel[g]=i;(G.excl||[]).forEach(o=>delete y.sel[o])}}
     if(y.q){Object.keys(y.q).forEach(k=>{const [g,i]=k.split("-");if(!selIdx(y.sel[g]).includes(+i))delete y.q[k]});if(!Object.keys(y.q).length)delete y.q}
     if(y.m){Object.keys(y.m).forEach(k=>{const [g,i]=k.split("-");if(!selIdx(y.sel[g]).includes(+i))delete y.m[k]});if(!Object.keys(y.m).length)delete y.m}
-    d.meals[m.id]=y});drawSheet()});
+    d.meals[m.id]=y;
+    if(m.cap>0&&!b.dataset.skip&&!(m.groups[b.dataset.g]||{}).nocap){const k1=capTot(m,y);if(k1>m.cap+1&&k1>capK0+0.5){capOver=true;if(capB==="null")delete d.meals[m.id];else d.meals[m.id]=JSON.parse(capB)}}});if(capOver)capToast(m);drawSheet()});
 $("sheet").addEventListener("input",ev=>{const a=ev.target.closest("[data-ma]");if(!a||sheetMeal===null)return;const key=a.dataset.ma,[g,i]=key.split("-"),m=meals()[sheetMeal],it=m.groups[g].items[+i],v=+a.value;
   let s=null;updDay(sel,d=>{const y=d.meals[m.id]||{};const cur=mOf(y,g,i,it);s={a:v,u:mUnit(it,cur)[0]};y.m=Object.assign({},y.m||{},{[key]:s});d.meals[m.id]=y});
   const el=$("sheet").querySelector(`[data-mt="${key}"]`);if(el&&s&&v>0)el.textContent=mLine(it,s)});
 $("sheet").addEventListener("change",ev=>{const u=ev.target.closest("[data-mu]"),a=ev.target.closest("[data-ma]");if((!u&&!a)||sheetMeal===null)return;
+  const cm=meals()[sheetMeal],ck=(u||a).dataset.mu||(u||a).dataset.ma;
   if(u){const key=u.dataset.mu,[g,i]=key.split("-"),m=meals()[sheetMeal],it=m.groups[g].items[+i];updDay(sel,d=>{const y=d.meals[m.id]||{};const cur=mOf(y,g,i,it),gr=mGrams(it,cur),nu=unitsFor(it[2].fn||it[0]).find(z=>z[0]===u.value);if(!nu)return;const na=nu[1]===1?Math.round(gr):Math.max(0.25,Math.round(gr/nu[1]*4)/4);y.m=Object.assign({},y.m||{},{[key]:{a:na,u:nu[0]}});d.meals[m.id]=y})}
+  if(cm&&cm.cap>0){const x=getDay(sel).meals[cm.id]||{},tot=capTot(cm,x);const cg=ck.split("-")[0];if(tot>cm.cap+1&&!(cm.groups[cg]||{}).nocap){const [g,i]=ck.split("-"),it=cm.groups[g].items[+i],s=mOf(x,g,i,it),cur=mNut(it,s).k,room=Math.max(0,cm.cap-(tot-cur)),un=mUnit(it,s),mg=it[2].per[0]>0?room/it[2].per[0]*100:0,na=un[1]===1?Math.floor(mg):Math.floor(mg/un[1]*4)/4;
+    updDay(sel,d=>{const y=d.meals[cm.id]||{};if(na>0){y.m=Object.assign({},y.m||{},{[ck]:{a:na,u:un[0]}})}else{y.sel=Object.assign({},y.sel||{});const v=selIdx(y.sel[g]).filter(z=>z!==+i);if(v.length)y.sel[g]=Array.isArray(y.sel[g])?v:v[0];else delete y.sel[g];if(y.m)delete y.m[ck]}d.meals[cm.id]=y});capToast(cm)}}
   drawSheet()});
 $("sheet").addEventListener("change",ev=>{const s=ev.target.closest("[data-q]");if(!s||sheetMeal===null)return;const m=meals()[sheetMeal],v=+s.value;
-  updDay(sel,d=>{const y=d.meals[m.id]||{};const q=Object.assign({},y.q||{});if(v===1)delete q[s.dataset.q];else q[s.dataset.q]=v;if(Object.keys(q).length)y.q=q;else delete y.q;d.meals[m.id]=y});drawSheet()});
+  const capB=JSON.stringify(getDay(sel).meals[m.id]||null),capK0=m.cap>0?capTot(m,getDay(sel).meals[m.id]):0;let capOver=false;
+  updDay(sel,d=>{const y=d.meals[m.id]||{};const q=Object.assign({},y.q||{});if(v===1)delete q[s.dataset.q];else q[s.dataset.q]=v;if(Object.keys(q).length)y.q=q;else delete y.q;d.meals[m.id]=y;
+    if(m.cap>0){const k1=capTot(m,y);if(k1>m.cap+1&&k1>capK0+0.5){capOver=true;if(capB==="null")delete d.meals[m.id];else d.meals[m.id]=JSON.parse(capB)}}});if(capOver)capToast(m);drawSheet()});
 async function shrink(file){const url=URL.createObjectURL(file);
   const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   let max=900,q=.72,out="";for(let t=0;t<6;t++){const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
