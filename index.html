@@ -1427,7 +1427,7 @@ const user={
     ids.forEach(i=>{if(!out[i])out[i]={id:i,name:"",email:null}});return out}};
 window.pgAI={async translate(o){try{const {data,error}=await SB.functions.invoke("translate",{body:o});return error?null:data}catch(e){return null}},
   async report(o){try{const {data,error}=await SB.functions.invoke("report-parse",{body:o});if(error||!data||!Array.isArray(data.people))return null;return data}catch(e){return null}},
-  async recipe(text){try{const {data,error}=await SB.functions.invoke("recipe",{body:{text}});if(error||!data||!Array.isArray(data.items))return null;return data}catch(e){return null}},
+  async recipe(text){try{const {data,error}=await SB.functions.invoke("recipe",{body:{text,diet:dietOf()}});if(error||!data||!Array.isArray(data.items))return null;return data}catch(e){return null}},
   async mealCheck(b){try{const {data,error}=await SB.functions.invoke("meal-check",{body:b});if(error||!data||!data.mode)return null;return data}catch(e){return null}},
   async improve(o){try{const {data,error}=await SB.functions.invoke("recipe",{body:{mode:"improve",...o}});if(error||!data||!Array.isArray(data.items)||!data.items.length)return null;return data}catch(e){return null}}};
 window.pgMember={async link(k){try{const {data}=await SB.functions.invoke("member-link",k?{body:{k}}:undefined);return data||null}catch(e){return null}},
@@ -2161,6 +2161,7 @@ const QS=[[.5,"חצי מנה"],[.75,"¾ מנה"],[1,"מנה רגילה"],[1.25,"
 const qOf=(x,g,i)=>{const v=x&&x.q&&+x.q[g+"-"+i];return v>0?v:1};
 const qTag=(x,g,i)=>{const v=qOf(x,g,i);return v===1?"":" ×"+({0.5:"½",0.75:"¾",1.25:"1¼",1.5:"1½",2:"2"}[v]||v)};
 /* menu items the trainee measures herself: it[2]={per:[k,p,c,f],a,u,fn,k,p,c,f} */
+const dietOf=()=>{try{const M=(prof&&prof.menu)||{};return String(M.diet||(prof&&prof.tpl==="veg"?"צמחוני: בלי בשר, עוף ודגים":"")).slice(0,300)}catch(e){return ""}};
 const isM=it=>!!(it&&it[2]&&it[2].per);
 const mOf=(x,g,i,it)=>{const s=x&&x.m&&x.m[g+"-"+i];return s&&s.a>0?s:{a:it[2].a,u:it[2].u}};
 const mUnit=(it,s)=>{const us=unitsFor(it[2].fn||it[0]);return us.find(z=>z[0]===s.u)||us[0]};
@@ -2183,7 +2184,7 @@ let XAA={};
 async function analyzeOther(k,mid,ans){const key=k+"|"+mid;if(XA_BUSY.has(key))return;const m=meals().find(z=>z.id===mid);if(!m||!window.pgAI||!pgAI.mealCheck)return;
   const y=((days[k]||{}).meals||{})[mid];const t=y?String(y.x||"").trim():"",ph=xaPh(k,mid,y);if((!t&&!ph)||ph===-1||(!ans&&xaOk(m,y,t,k)))return;const pk=xaSig(m,y),here=()=>sheetMeal!==null&&meals()[sheetMeal]===m&&sel===k;
   XA_BUSY.add(key);if(here())xaDraw();
-  try{const body={meal:m.t,text:t,picked:xaPicked(m,y),answers:ans||[]};if(ph>0)body.img=photos[k+"-"+mid];let r=await pgAI.mealCheck(body);if(!r){await new Promise(z=>setTimeout(z,1500));r=await pgAI.mealCheck(body)}
+  try{const body={meal:m.t,text:t,picked:xaPicked(m,y),answers:ans||[],diet:dietOf()};if(ph>0)body.img=photos[k+"-"+mid];let r=await pgAI.mealCheck(body);if(!r){await new Promise(z=>setTimeout(z,1500));r=await pgAI.mealCheck(body)}
     const cur=((days[k]||{}).meals||{})[mid];if(!r){if(here())toast(OXL("לא הצלחנו לחשב כרגע, אפשר לנסות שוב","Couldn't count it right now, try again"));return}if(!cur||String(cur.x||"").trim()!==t||xaPh(k,mid,cur)!==ph)return;
     updDay(k,d=>{const z=d.meals[mid]||{};z.xa={t,v:2,pk,ph,mode:r.mode,k:r.k,p:r.p,c:r.c,f:r.f,items:r.items||[],ask:r.ask||[],ans:ans||[],say:r.say||"",ok:false};d.meals[mid]=z})}
   catch(e){}finally{XA_BUSY.delete(key);if(here())xaDraw();else if(!typing())render()}}
@@ -2257,7 +2258,7 @@ const qtTxt=(a,u)=>`${r1(a)} ${a===1?u[0]:u[2]}`;
 function pickCard(){const P=SV.pick,us=unitsFor(P.n);if(P.u==null||!us[P.u]){let d=us.findIndex(x=>x[0]==="יחידה"||x[0]==="פרוסה");if(d<0&&/אבקת חלבון/.test(P.n))d=1;if(d<0&&DEFSP(P.n))d=us.findIndex(x=>x[0]==="כף");if(d<0)d=0;P.u=d;P.a=d?1:(P.g||100)}
   return `<div class="card pick"><b>${esc(P.n)}</b><div class="row" style="gap:8px;align-items:flex-end"><label class="lbl" style="flex:1">כמה<input id="fg" type="number" inputmode="decimal" step="0.25" min="0" value="${P.a}"></label><label class="lbl" style="flex:1.3">איך מודדים<select id="fu" class="fu">${us.map((x,i)=>`<option value="${i}"${i===P.u?" selected":""}>${x[0]}${x[1]!==1?` (${x[1]} ג׳)`:""}</option>`).join("")}</select></label></div><p class="hint" id="fpv"></p><button class="cta" type="button" id="fAdd">הוספה</button></div>`}
 function pickGrams(){const P=SV.pick,us=unitsFor(P.n),u=us[+$("fu").value]||us[0],a=+$("fg").value||0;P.a=a;P.u=+$("fu").value;return {g:Math.round(a*u[1]*10)/10,qt:u[1]!==1&&a>0?qtTxt(a,u):""}}
-function addFood(mid,item){updDay(sel,d=>{const y=d.meals[mid]||{};y.food=[...(y.food||[]),item];y.skip=false;d.meals[mid]=y})}
+function addFood(mid,item){const cm=(meals()||[]).find(z=>z.id===mid);if(cm&&cm.cap>0){const y0=getDay(sel).meals[mid]||{},now=capTot(cm,y0),nx=now+(+item.k||0);if(nx>cm.cap+1){toast(OXL(`זה עובר את המכסה של ${cm.t} (${ri(cm.cap)} קק״ל): נשארו ${ri(Math.max(0,cm.cap-now))} קק״ל. אפשר להקטין כמות`,`That goes over the ${ri(cm.cap)} kcal cap for this meal: ${ri(Math.max(0,cm.cap-now))} kcal left. Lower the amount`));return false}}updDay(sel,d=>{const y=d.meals[mid]||{};y.food=[...(y.food||[]),item];y.skip=false;d.meals[mid]=y})}
 function searchHTML(q){const s=(q||"").trim();const hits=s?FOOD.filter(f=>f[0].includes(s)||(window.pgLang==="en"&&pgT(f[0]).toLowerCase().includes(s.toLowerCase()))).slice(0,10):[];
   return hits.map(f=>`<button class="fi" type="button" data-fi="${esc(f[0])}"><b>${esc(f[0])}</b><small>${f[1]} קק״ל · ${f[2]} ג׳ חלבון ל-100 ג׳</small></button>`).join("")||(s?`<div class="hint">לא נמצא. אפשר להוסיף רכיב משלך למטה.</div>`:"")}
 function drawFood(){const m=meals()[sheetMeal],sh=$("sheet");
@@ -2277,7 +2278,7 @@ function drawFood(){const m=meals()[sheetMeal],sh=$("sheet");
     $("fq").oninput=e=>{SV.q=e.target.value;$("fres").innerHTML=searchHTML(SV.q)};
     $("fres").onclick=e=>{const b=e.target.closest("[data-fi]");if(!b)return;const f=FOOD.find(x=>x[0]===b.dataset.fi);SV.pick={n:f[0],per:f.slice(1),g:100};drawFood();setTimeout(()=>{$("fg")&&$("fg").select()},50)};
     if($("fg")){$("fg").oninput=pv;$("fu").onchange=pv;pv();$("fAdd").onclick=()=>{const q=pickGrams(),g=q.g;if(!(g>0)){toast("כמה?");return}const it={n:SV.pick.n,g,...(q.qt?{qt:q.qt}:{}),...nut(SV.pick.per,g)};
-      if(forRec){SV.rec.items.push(it);SV={type:"rec",rec:SV.rec}}else{addFood(m.id,{...it,k:r1(it.k),p:r1(it.p),c:r1(it.c),f:r1(it.f)});SV=null;toast("נוסף");return drawSheet()}drawFood()}}
+      if(forRec){SV.rec.items.push(it);SV={type:"rec",rec:SV.rec}}else{if(addFood(m.id,{...it,k:r1(it.k),p:r1(it.p),c:r1(it.c),f:r1(it.f)})===false)return;SV=null;toast("נוסף");return drawSheet()}drawFood()}}
     $("oUse").onclick=()=>{const n=$("on").value.trim(),k=+$("ok").value;if(!n||!(k>=0)){toast("שם וקלוריות ל-100 ג׳");return}SV.pick={n,per:[k,+$("op").value||0,+$("oc").value||0,+$("of").value||0],g:100};drawFood()};
     $("svBack").onclick=()=>{SV=forRec?{type:"rec",rec:SV.rec}:null;SV?drawFood():drawSheet()};return}
   if(SV.type==="recs"){const list=Object.entries(recipes).sort((a,b)=>(b[1].at||"").localeCompare(a[1].at||""));
@@ -2314,7 +2315,7 @@ function drawFood(){const m=meals()[sheetMeal],sh=$("sheet");
     <label class="lbl">כמה גרם לקחת?<input id="pg" type="number" inputmode="decimal" value="${isMixMeal(m)?mixGrams(r,m):200}"></label><p class="hint" id="ppv"></p>
     <button class="cta" type="button" id="pAdd" style="width:100%">הוספה ל${esc(m.t)}</button>`;
     const pv=()=>{$("ppv").textContent=macroLine(nut(per,+$("pg").value||0))};$("pg").oninput=pv;pv();
-    $("pAdd").onclick=()=>{const g=+$("pg").value;if(!(g>0)){toast("כמה גרם?");return}const t=nut(per,g);addFood(m.id,{n:r.name,g,rec:SV.id,k:r1(t.k),p:r1(t.p),c:r1(t.c),f:r1(t.f)});SV=null;toast("נוסף");drawSheet()};
+    $("pAdd").onclick=()=>{const g=+$("pg").value;if(!(g>0)){toast("כמה גרם?");return}const t=nut(per,g);if(addFood(m.id,{n:r.name,g,rec:SV.id,k:r1(t.k),p:r1(t.p),c:r1(t.c),f:r1(t.f)})===false)return;SV=null;toast("נוסף");drawSheet()};
     $("svBack").onclick=()=>{SV={type:"recs"};drawFood()};return}}
 function foodSection(m,x){const fl=x.food||[],t=sumF(mealItems(m,x));
   return `<h4>בגרמים · קלוריות וחלבון</h4>
@@ -2330,8 +2331,8 @@ const MTI={k:["קלוריות","#ff8a7a",'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 
 function mealTiles(m,x){const T=mealTarget(m,x);if(!T||!(T.k>0))return "";const E=sumF(mealItems(m,x));
   return `<div class="mt4">${["p","k","f","c"].map(k=>{const [l,c,ic]=MTI[k],e=E[k],t=T[k],fr=t>0?Math.min(1,e/t):0;return `<div style="--c:${c}"><i><svg viewBox="0 0 24 24">${ic}</svg></i><span><small>${EN_()?{k:"Calories",p:"Protein (g)",c:"Carbs (g)",f:"Fat (g)"}[k]:l+(k==="k"?"":" · ג׳")}</small><b>${ri(e)}<em>/${ri(t)}</em></b><u><s style="width:${ri(fr*100)}%"></s></u></span></div>`}).join("")}</div>`}
 /* per-meal calorie cap (m.cap): the plate can't go over it */
-const capTot=(m,y)=>{y=y||{};const sl={};Object.entries(y.sel||{}).forEach(([g,v])=>{if(m.groups[g]&&!m.groups[g].nocap)sl[g]=v});return sumF(mealItems(m,{sel:sl,q:y.q,m:y.m})).k};
-function capLine(m,x){if(!(m.cap>0)||!Object.entries((x&&x.sel)||{}).some(([g,v])=>selIdx(v).length&&m.groups[g]&&!m.groups[g].nocap))return "";const t=capTot(m,x),o=t>m.cap+1;
+const capTot=(m,y)=>{y=y||{};const sl={};Object.entries(y.sel||{}).forEach(([g,v])=>{if(m.groups[g]&&!m.groups[g].nocap)sl[g]=v});return sumF(mealItems(m,{...y,sel:sl})).k};
+function capLine(m,x){if(!(m.cap>0)||!(Object.entries((x&&x.sel)||{}).some(([g,v])=>selIdx(v).length&&m.groups[g]&&!m.groups[g].nocap)||((x&&x.food)||[]).length||(x&&x.xa)))return "";const t=capTot(m,x),o=t>m.cap+1;
   return `<div class="note-k plate" id="capLn" style="margin:8px 0 4px${o?";border-color:#ff6b6b":""}"><b>${OXL("מכסה לארוחה","Meal cap")}: ${ri(m.cap)} ${OXL("קק״ל","kcal")}</b> · ${OXL("נבחר","Chosen")} ${ri(t)} · ${o?`<b style="color:#ff6b6b">${OXL("חריגה של","Over by")} ${ri(t-m.cap)}</b>`:`${OXL("נשאר","Left")} ${ri(m.cap-t)}`}</div>`}
 const capToast=m=>toast(OXL(`זה עובר את המכסה של ${m.t} (${ri(m.cap)} קק״ל). אפשר להקטין כמות או לבחור משהו אחר`,`That goes over the ${ri(m.cap)} kcal cap for this meal. Lower an amount or pick something else`));
 /* meal sheet */
