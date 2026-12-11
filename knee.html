@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>פלייגראונד · בריף ברך וריצה</title>
+<meta name="theme-color" content="#07111F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111F;--card:#0C1B33;--line:#1A3360;--muted:#A7B6D0;--soft:#C3CEE2;--blue:#2E63FF;--blue2:#1F4FE0;--sky:#8DB4FF;--warn:#F5B84B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:'Heebo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 18px}
+header img{height:34px;width:auto;display:block}
+.step-n{font-size:13px;color:var(--muted);font-weight:700}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s}
+.hero{padding:6px 0 4px}
+.disp{font-family:'Karantina','Heebo',sans-serif;font-weight:700;line-height:.9;font-size:clamp(54px,14vw,84px)}
+.disp span{color:var(--sky)}
+.lead{font-size:17px;line-height:1.7;color:var(--soft);margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--soft)}
+.step{display:none}.step.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sky)}
+.step h2{font-size:28px;font-weight:900;margin:6px 0 4px}
+.why{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:14px}
+.q>label,.q>.ql{display:block;font-size:17px;font-weight:800;line-height:1.45}
+.q .hint{font-size:14px;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;font:inherit;font-size:15px;font-weight:500;color:#fff;background:transparent;border:1.5px solid #34507F;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer;transition:.15s}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:12px}
+.scale.z{grid-template-columns:repeat(11,minmax(0,1fr))}
+.scale .chip{padding:0;border-radius:12px;min-height:44px;font-weight:700}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;margin-top:12px;background:var(--bg);border:1px solid #2A4475;border-radius:14px;color:#fff;font:inherit;font-size:16px;padding:13px 14px;min-height:50px}
+textarea{resize:vertical;min-height:84px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#7F91B3}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{display:none;margin-top:6px}.sub.on{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:var(--soft);cursor:pointer}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+.err{color:#FF8A8A;font-size:14px;font-weight:700;margin-top:12px;min-height:20px}
+.nav{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(7,17,31,.96) 30%);padding:22px 16px calc(16px + env(safe-area-inset-bottom))}
+.nav div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{appearance:none;font:inherit;border:0;border-radius:99px;min-height:56px;font-size:17px;font-weight:800;cursor:pointer;padding:0 22px}
+.btn-p{background:var(--blue);color:#fff;flex:1}.btn-p:disabled{opacity:.6}
+.btn-o{background:transparent;color:#fff;border:1.5px solid #34507F}
+.hp{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.done{text-align:center;padding:60px 6px}
+.done svg{margin:0 auto 18px;display:block}
+.done p{font-size:17px;color:var(--soft);line-height:1.7;margin-top:12px}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.note{margin-top:16px;font-size:14px;color:var(--muted);border-right:3px solid var(--blue);padding-right:12px;line-height:1.6}
+.map{margin:14px auto 4px;max-width:260px}
+.map svg{display:block;width:100%;height:auto}
+.side-t{fill:#7F91B3;font:700 15px 'Heebo',sans-serif;text-anchor:middle}
+.spot{cursor:pointer;outline:none}
+.spot .hit{fill:transparent}
+.spot .dot{fill:#3B5E96;stroke:#8DB4FF;stroke-width:2;transition:r .15s}
+.spot:hover .dot,.spot:focus-visible .dot{fill:#4A72B0}
+.spot.on .dot{fill:#FF6B5B;stroke:#FFD2CC}
+.spot .ring{fill:none;stroke:#FF6B5B;stroke-width:2;opacity:.55}
+.kn{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:99px;background:var(--line);color:var(--sky);font-size:13px;font-weight:800;margin-left:10px;vertical-align:2px}
+label{display:block;font-size:15px;font-weight:700;color:var(--soft)}
+.row2 label input{margin-top:8px}
+.row2+.row2{margin-top:14px}
+.test .hint{font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="pg-logo.png" alt="Playground"><span class="step-n" id="sn"></span></header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<form id="f" novalidate>
+<input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="step on">
+<div class="hero">
+<p class="eyebrow">ריצה בלי כאב · בריף ברך</p>
+<h1 class="disp" style="margin-top:10px"><span id="hn">בואי</span> נבין<br><span>את הברך.</span></h1>
+<p class="lead">על הבסיס של השאלון הזה אבנה לך שני דברים: תכנית יומית של 15 דקות לברך, וחימום קבוע של 15 דקות לפני כל ריצה. ככל שתעני מדויק יותר, התכנית תהיה מדויקת יותר.</p>
+<div class="meta"><span>כ-7 דקות</span><span>רוב השאלות בלחיצה</span><span>בסוף 3 בדיקות קצרות</span></div>
+<div class="note">כדאי למלא אחרי יום רגיל, לא מיד אחרי ריצה.</div>
+</div>
+</section>
+
+<section class="step">
+<p class="eyebrow">1 · מיקום</p><h2>איפה בדיוק כואב</h2>
+<p class="why">המיקום הוא הנתון הכי חשוב. ממנו נבין איזה מבנה בברך עמוס.</p>
+<div class="q"><span class="ql">איזו ברך?</span><div class="chips" data-k="side" data-one="1" data-o="ימין|שמאל|שתיהן"></div></div>
+<div class="q"><span class="ql">לחצי על המקום שכואב<div class="hint">אפשר לסמן כמה. כמו שאת רואה את הברך כשאת מסתכלת עליה מלמעלה</div></span>
+<div class="map"><svg id="knee" viewBox="0 0 300 380" role="group" aria-label="מפת הברך">
+<defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#16294A"/><stop offset=".5" stop-color="#1D3560"/><stop offset="1" stop-color="#16294A"/></linearGradient></defs>
+<path d="M78 0 C78 70 70 120 74 165 C78 215 92 250 100 290 C106 330 104 360 104 380 L196 380 C196 360 194 330 200 290 C208 250 222 215 226 165 C230 120 222 70 222 0 Z" fill="url(#sk)" stroke="#2A4475" stroke-width="2"/>
+<ellipse cx="150" cy="172" rx="36" ry="44" fill="#21406F" stroke="#3B5E96" stroke-width="2"/>
+<path d="M132 216 C138 232 140 250 142 266 L158 266 C160 250 162 232 168 216" fill="none" stroke="#3B5E96" stroke-width="2" stroke-dasharray="4 4"/>
+<text id="lblL" x="34" y="176" class="side-t">פנים</text><text id="lblR" x="266" y="176" class="side-t">חוץ</text>
+<g id="spots"></g>
+</svg></div>
+<div class="chips" data-k="zones" id="zones"></div>
+<div class="zinfo" id="zinfo"></div></div>
+<div class="q"><span class="ql">אפשר להצביע על הכאב עם אצבע אחת?</span><div class="chips" data-k="point" data-one="1" data-o="כן, נקודה ברורה|לא, כאב מפושט באזור"></div></div>
+<div class="q"><span class="ql">איך הכאב מרגיש?<div class="hint">אפשר כמה</div></span><div class="chips" data-k="feel" data-o="כאב עמום|חד ודוקר|שורף|לחץ או מלאות|נוקשות|חוסר יציבות"></div></div>
+<div class="q"><span class="ql">ממתי זה איתך?</span><div class="chips" data-k="since" data-one="1" data-o="פחות מחודש|1-3 חודשים|3-6 חודשים|יותר מחצי שנה"></div></div>
+<div class="q"><span class="ql">איך זה התחיל?</span><div class="chips" data-k="onset" data-one="1" data-o="בהדרגה, בלי אירוע מסוים|אחרי ריצה או אימון מסוים|אחרי נפילה, מכה או סיבוב של הברך"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">2 · בזמן ריצה</p><h2>מה קורה כשאת רצה</h2>
+<p class="why">התזמון וההתנהגות של הכאב מבדילים בין מצבים שנראים דומים, ומשנים את התכנית.</p>
+<div class="q"><span class="ql">מתי הכאב מתחיל?</span><div class="chips" data-k="rStart" data-one="1" data-o="מהצעדים הראשונים|אחרי 5-15 דקות|אחרי 15-30 דקות|רק אחרי 30 דקות ומעלה|רק אחרי הריצה"></div></div>
+<div class="q"><span class="ql">ואחרי שהוא התחיל?</span><div class="chips" data-k="rCourse" data-one="1" data-o="משתפר כשהגוף מתחמם|נשאר אותו דבר|מחמיר בהדרגה|מחמיר עד שאני חייבת לעצור"></div></div>
+<div class="q"><span class="ql">מה מחמיר בריצה?<div class="hint">אפשר כמה</div></span><div class="chips" data-k="rWorse" data-o="ירידות|עליות|קצב מהיר או אינטרוולים|ריצה ארוכה|משטח קשה|מסלול משופע או מעגלי|אף אחד מאלה"></div></div>
+<div class="q"><span class="ql">עוצמת הכאב בזמן ריצה</span><div class="chips scale z" data-k="pRun" data-one="1" data-from="0"></div><div class="ends"><span>0 · בלי כאב</span><span>10 · הכי חזק</span></div></div>
+<div class="q"><span class="ql">באותו ערב, אחרי ריצה</span><div class="chips scale z" data-k="pEve" data-one="1" data-from="0"></div><div class="ends"><span>0</span><span>10</span></div></div>
+<div class="q"><span class="ql">בבוקר שאחרי</span><div class="chips scale z" data-k="pAm" data-one="1" data-from="0"></div><div class="ends"><span>0</span><span>10</span></div>
+<div class="ql" style="margin-top:16px;font-weight:700;font-size:15px">יש נוקשות בברך כשקמים בבוקר?</div><div class="chips" data-k="stiff" data-one="1" data-o="לא|כמה דקות ועובר|יותר מחצי שעה"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">3 · מדד הברך</p><h2>הברך ביום-יום</h2>
+<p class="why">13 שאלות קצרות משאלון מחקרי מקובל (Kujala) לכאב בברך. הוא נותן ציון, ואותו נמדוד שוב בהמשך כדי לראות התקדמות במספרים.</p>
+<div id="kj"></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">4 · בטיחות</p><h2>סימנים שחשוב לדעת</h2>
+<p class="why">מסמנים רק מה שנכון. חלק מאלה משנים את סדר העבודה ואולי צריך בדיקה לפני.</p>
+<div class="q"><span class="ql">קרה לך אחד מאלה?</span><div class="chips" data-k="flags" data-none="אף אחד מאלה" data-o="נפיחות בברך|הברך ננעלת או נתקעת|הברך בורחת או מתקפלת|כאב בלילה שמעיר משינה|כאב נקודתי בעצם שמחמיר בכל צעד|חום או אודם בברך|נימול או עקצוץ ברגל|אף אחד מאלה"></div>
+<div class="sub" id="flagSub"><textarea name="flagNote" rows="2" placeholder="כמה מילים: מתי, כמה זמן, מה עשית"></textarea></div></div>
+<div class="q"><span class="ql">פציעה או ניתוח קודם ברגל הזאת?</span><div class="chips" data-k="hist" data-none="לא" data-o="לא|ברך, אותה ברך|ברך, השנייה|קרסול|ירך או אגן|גב תחתון"></div>
+<div class="sub" id="histSub"><textarea name="histNote" rows="2" placeholder="מה ומתי"></textarea></div></div>
+<div class="q"><span class="ql">עשית בדיקה או קיבלת אבחנה?</span><div class="chips" data-k="dx" data-one="1" data-o="לא|רופא או פיזיותרפיסט|צילום, אולטרסאונד או MRI"></div>
+<div class="sub" id="dxSub"><textarea name="dxNote" rows="2" placeholder="מה נאמר לך, או מה כתוב בתשובה"></textarea></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">5 · הריצה שלך</p><h2>העומס של היום ושל פעם</h2>
+<p class="why">רוב כאבי הברך אצל רצים קשורים לעומס: כמה, כמה מהר, ומה השתנה. מזה נבנה גם את החזרה לנפח.</p>
+<div class="q"><span class="ql">כמה ריצות בשבוע עכשיו?</span><div class="chips" data-k="rpw" data-one="1" data-o="0|1|2|3|4|5+"></div></div>
+<div class="q"><div class="row2"><label>ק״מ בשבוע עכשיו<input type="number" name="kmNow" inputmode="decimal" min="0" max="200" placeholder="למשל 15"></label><label>ק״מ בשבוע לפני הכאב<input type="number" name="kmBefore" inputmode="decimal" min="0" max="200" placeholder="למשל 30"></label></div>
+<div class="row2"><label>הריצה הארוכה (ק״מ)<input type="number" name="kmLong" inputmode="decimal" min="0" max="60" placeholder="למשל 10"></label><label>קצב רגיל (דק׳ לק״מ)<input type="text" name="pace" placeholder="למשל 6:00"></label></div></div>
+<div class="q"><span class="ql">איפה את רצה בעיקר?</span><div class="chips" data-k="surf" data-o="כביש או מדרכה|טיילת|מסלול עפר|הליכון|מסלול אתלטיקה|גבעות"></div></div>
+<div class="q"><span class="ql">מה השתנה ב-6-8 השבועות שלפני שהכאב התחיל?<div class="hint">אפשר כמה</div></span><div class="chips" data-k="chg" data-none="לא השתנה כלום" data-o="העליתי נפח|יותר אינטרוולים או מהירויות|יותר עליות|ריצה ארוכה ארוכה יותר|נעליים חדשות|משטח אחר|חזרתי אחרי הפסקה|יותר אימוני רגליים או קפיצות|לא השתנה כלום"></div></div>
+<div class="q"><span class="ql">כמה זמן הנעליים שאת רצה בהן?</span><div class="chips" data-k="shoe" data-one="1" data-o="פחות מ-3 חודשים|3-12 חודשים|יותר משנה|לא יודעת"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">6 · המטרה</p><h2>לאן רוצים להגיע</h2>
+<p class="why">התכנית בנויה אחורה מהיעד: מה צריך שיקרה עד מתי.</p>
+<div class="q"><span class="ql">כמה היית רוצה לרוץ?</span><div class="row2"><label>ק״מ בשבוע<input type="number" name="kmGoal" inputmode="decimal" min="0" max="200" placeholder="למשל 30"></label><label>ריצות בשבוע<input type="number" name="rGoal" inputmode="numeric" min="1" max="7" placeholder="למשל 3"></label></div></div>
+<div class="q"><label for="race">יש מרוץ או מרחק שאת מכוונת אליו?<div class="hint">מרחק ותאריך, אם יש</div></label><input type="text" id="race" name="race" placeholder="למשל: 10 ק״מ במרץ"></div>
+<div class="q"><label for="win">מה יגיד לך שהצלחנו?<div class="hint">במילים שלך</div></label><textarea id="win" name="win" rows="2"></textarea></div>
+<div class="q"><span class="ql">באילו ימים את רצה בדרך כלל?</span><div class="chips" data-k="rDays" data-o="א׳|ב׳|ג׳|ד׳|ה׳|ו׳|ש׳"></div>
+<div class="ql" style="margin-top:16px;font-weight:700;font-size:15px">מתי הכי נוח לך 15 דקות ביום לתרגילים?</div><div class="chips" data-k="dTime" data-one="1" data-o="בוקר|צהריים|ערב|משתנה"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">7 · בדיקות קצרות</p><h2>3 בדיקות, 3 דקות</h2>
+<p class="why">אלה המבחנים שנחזור אליהם כל כמה שבועות כדי לראות שינוי. עושים לאט, ליד קיר. אם כואב מעל 5, עוצרים ומסמנים.</p>
+<div id="tests"></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">שליחה</p><h2>זהו, כמעט</h2>
+<div class="q"><label for="name">שם<input type="text" id="name" name="name" autocomplete="name"></label></div>
+<div class="q"><label for="more">משהו נוסף שחשוב לך שאדע?<div class="hint">לא חובה</div></label><textarea id="more" name="more" rows="3"></textarea></div>
+</section>
+
+<section class="step"><div class="done">
+<svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#2E63FF" stroke-width="3"/><path d="M23 39l10 10 20-22" fill="none" stroke="#8DB4FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 class="disp" style="font-size:56px" id="thx">תודה!</h2>
+<p>קיבלתי הכל. על בסיס זה אבנה לך את התכנית היומית ואת החימום לפני ריצה, והם יחכו לך באפליקציה.</p>
+</div></section>
+
+<div class="err" id="err" role="alert"></div>
+</form>
+</div>
+<nav class="nav" id="nav"><div><button type="button" class="btn btn-o" id="back">חזרה</button><button type="button" class="btn btn-p" id="next">מתחילים</button></div></nav>
+<script>
+const API="https://rrqngqxrcvhaeeudrhjz.supabase.co/functions/v1/intake-submit";
+const Q=new URLSearchParams(location.search),NM=(Q.get("n")||"").trim().slice(0,40);
+if(NM){document.getElementById("hn").textContent=NM.split(" ")[0]+",";document.getElementById("name").value=NM;document.title="פלייגראונד · "+NM+" · בריף ברך"}
+const KJ=[
+["צליעה",[["אין",5],["קלה או לפעמים",3],["קבועה",0]]],
+["עמידה על הרגל",[["עמידה מלאה בלי כאב",5],["כואב",3],["לא אפשרי",0]]],
+["הליכה",[["בלי הגבלה",5],["יותר מ-2 ק״מ",3],["1-2 ק״מ",2],["לא מסוגלת",0]]],
+["מדרגות",[["בלי קושי",10],["כאב קל בירידה",8],["כאב בירידה ובעלייה",5],["לא מסוגלת",0]]],
+["כריעה (סקוואט)",[["בלי קושי",5],["כריעות חוזרות כואבות",4],["כואב בכל פעם",3],["רק כשמורידה משקל מהרגל",2],["לא מסוגלת",0]]],
+["ריצה",[["בלי קושי",10],["כאב אחרי יותר מ-2 ק״מ",8],["כאב קל מההתחלה",6],["כאב חזק",3],["לא מסוגלת",0]]],
+["קפיצות",[["בלי קושי",10],["קושי קל",7],["כאב קבוע",2],["לא מסוגלת",0]]],
+["ישיבה ממושכת עם ברכיים כפופות",[["בלי קושי",10],["כאב אחרי מאמץ",8],["כאב קבוע",6],["הכאב מכריח ליישר את הברך מדי פעם",4],["לא מסוגלת",0]]],
+["כאב",[["אין",10],["קל ומדי פעם",8],["מפריע לשינה",6],["לפעמים חזק",3],["קבוע וחזק",0]]],
+["נפיחות",[["אין",10],["אחרי מאמץ חזק",8],["אחרי פעילות יומיומית",6],["כל ערב",4],["קבועה",0]]],
+["תזוזות לא רגילות וכואבות של הפיקה",[["אין",10],["לפעמים בספורט",6],["לפעמים ביום-יום",4],["לפחות פריקה אחת מתועדת",2],["יותר משתי פריקות",0]]],
+["דלדול שריר בירך",[["אין",5],["קל",3],["חמור",0]]],
+["קושי לכופף את הברך עד הסוף",[["אין",5],["קל",3],["חמור",0]]]];
+const TESTS=[
+["סקוואט על רגל אחת","על הרגל הכואבת, יד על הקיר רק לאיזון. יורדת לאט כאילו להתיישב, בערך עד חצי הדרך, וחוזרת. 5 פעמים.",["יציב ונקי","הברך נכנסת פנימה","האגן נופל לצד","קשה לשמור על איזון","לא ביצעתי"]],
+["ירידה ממדרגה","עומדת על מדרגה על הרגל הכואבת. מורידה לאט את העקב של הרגל השנייה עד שנוגע ברצפה, וחוזרת. 5 פעמים.",["יציב ונקי","הברך נכנסת פנימה","האגן נופל לצד","קשה לשמור על איזון","לא ביצעתי"]],
+["10 ניתורים על רגל אחת","רק אם בשתי הבדיקות הקודמות הכאב היה עד 3. ניתורים קטנים במקום, על הרגל הכואבת.",["ביצעתי","לא ביצעתי, כאב מעל 3 קודם","לא ביצעתי, לא הרגשתי בטוחה"]]];
+const ZN=[["quad","מעל הפיקה",150,104],["pat","על הפיקה או מאחוריה",150,172],["pt","מתחת לפיקה",150,240],["lat","צד חיצוני",0,172],["med","צד פנימי",0,172],["pes","פנימי, מתחת לברך",0,262],["post","מאחורי הברך",-1,0]];
+const A={};
+function chip(t){return `<button type="button" class="chip">${t}</button>`}
+document.querySelectorAll(".chips[data-o]").forEach(g=>g.innerHTML=g.dataset.o.split("|").map(chip).join(""));
+document.getElementById("zones").innerHTML=ZN.map(z=>chip(z[1])).join("");
+document.getElementById("kj").innerHTML=KJ.map((it,i)=>`<div class="q"><span class="ql"><em class="kn">${i+1}</em>${it[0]}</span><div class="chips" data-k="kj${i}" data-one="1">${it[1].map(o=>chip(o[0])).join("")}</div></div>`).join("");
+document.getElementById("tests").innerHTML=TESTS.map((t,i)=>`<div class="q test"><span class="ql"><em class="kn">${i+1}</em>${t[0]}<div class="hint">${t[1]}</div></span><div class="ql" style="margin-top:14px;font-weight:700;font-size:15px">כאב (0-10)</div><div class="chips scale z" data-k="t${i}p" data-one="1" data-from="0"></div><div class="ql" style="margin-top:14px;font-weight:700;font-size:15px">מה ראית או הרגשת?</div><div class="chips" data-k="t${i}q" ${i<2?"":'data-one="1"'} data-none="${i<2?"לא ביצעתי":""}">${t[2].map(chip).join("")}</div></div>`).join("");
+document.querySelectorAll(".scale").forEach(el=>{const from=+(el.dataset.from||1);for(let i=from;i<=10;i++){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=i;el.appendChild(b)}});
+function drawMap(){const s=A.side||"ימין",right=s!=="שמאל",lx=right?228:72,mx=right?72:228;
+  document.getElementById("lblL").textContent=right?"פנים":"חוץ";document.getElementById("lblR").textContent=right?"חוץ":"פנים";
+  const on=A.zones||[];
+  document.getElementById("spots").innerHTML=ZN.filter(z=>z[2]>=0).map(z=>{const x=z[0]==="lat"?lx:z[0]==="med"?mx:z[0]==="pes"?(right?100:200):z[2];const sel=on.includes(z[1]);
+    return `<g class="spot${sel?" on":""}" data-z="${z[1]}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${z[1]}"><circle cx="${x}" cy="${z[3]}" r="24" class="hit"/><circle cx="${x}" cy="${z[3]}" r="${sel?13:9}" class="dot"/>${sel?`<circle cx="${x}" cy="${z[3]}" r="20" class="ring"/>`:""}</g>`}).join("")}
+function setZone(name){const g=document.getElementById("zones"),b=[...g.querySelectorAll(".chip")].find(x=>x.textContent===name);if(b)b.click()}
+document.getElementById("spots").addEventListener("click",e=>{const s=e.target.closest(".spot");if(s)setZone(s.dataset.z)});
+document.getElementById("spots").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const s=e.target.closest(".spot");if(s){e.preventDefault();setZone(s.dataset.z)}}});
+document.querySelectorAll(".chips").forEach(g=>{g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));
+  g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=g.dataset.k,one=g.dataset.one,none=g.dataset.none,v=b.textContent.trim();
+    if(one){g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&b.getAttribute("aria-pressed")!=="true"?"true":"false"))}
+    else{const on=b.getAttribute("aria-pressed")==="true";
+      if(!on&&none&&v===none)g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+      if(!on&&none&&v!==none)g.querySelectorAll(".chip").forEach(x=>{if(x.textContent.trim()===none)x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed",on?"false":"true")}
+    const sel=[...g.querySelectorAll('[aria-pressed="true"]')].map(x=>x.textContent.trim());A[k]=one?(sel[0]||""):sel;err("");subs();if(k==="side"||k==="zones")drawMap()})});
+function subs(){const has=(k,no)=>(A[k]||[]).length>0&&!(A[k]||[]).includes(no);
+  document.getElementById("flagSub").classList.toggle("on",has("flags","אף אחד מאלה"));
+  document.getElementById("histSub").classList.toggle("on",has("hist","לא"));
+  document.getElementById("dxSub").classList.toggle("on",!!A.dx&&A.dx!=="לא")}
+const f=document.getElementById("f"),val=n=>(f.elements[n]&&f.elements[n].value||"").trim();
+function err(t){document.getElementById("err").textContent=t||""}
+const S=[...document.querySelectorAll(".step")],LAST=8;let cur=0;
+function check(s){
+  if(s===1){if(!A.side)return "בחרי איזו ברך";if(!(A.zones||[]).length)return "סמני איפה כואב";if(!A.since)return "סמני ממתי זה איתך";if(!A.onset)return "סמני איך זה התחיל"}
+  if(s===2){if(!A.rStart)return "סמני מתי הכאב מתחיל";if(!A.rCourse)return "סמני מה קורה אחרי שהוא מתחיל";if(A.pRun===undefined||A.pRun==="")return "סמני עוצמה בזמן ריצה";if(A.pAm===undefined||A.pAm==="")return "סמני עוצמה בבוקר שאחרי"}
+  if(s===3){const miss=KJ.findIndex((_,i)=>!A["kj"+i]);if(miss>=0){document.querySelector(`[data-k="kj${miss}"]`).closest(".q").scrollIntoView({behavior:"smooth",block:"center"});return "חסרה תשובה בשאלה "+(miss+1)}}
+  if(s===4){if(!(A.flags||[]).length)return "סמני בבדיקת הבטיחות, או 'אף אחד מאלה'";if(!(A.hist||[]).length)return "סמני פציעה קודמת, או 'לא'";if(!A.dx)return "סמני אם הייתה בדיקה"}
+  if(s===5){if(!A.rpw)return "סמני כמה ריצות בשבוע"}
+  if(s===7){for(let i=0;i<2;i++){const q=A["t"+i+"q"]||[];if(!q.includes("לא ביצעתי")&&(A["t"+i+"p"]===undefined||A["t"+i+"p"]===""))return `בבדיקה ${i+1}: סמני כאב, או 'לא ביצעתי'`}}
+  if(s===8){if(!val("name"))return "כתבי שם"}
+  return ""}
+function show(i){cur=i;S.forEach((x,j)=>x.classList.toggle("on",j===i));
+  document.getElementById("bar").style.width=(i/LAST*100)+"%";document.getElementById("sn").textContent=i>0&&i<=LAST?`שלב ${i} מתוך ${LAST}`:"";
+  const nx=document.getElementById("next"),bk=document.getElementById("back");nx.textContent=i===0?"מתחילים":i===LAST?"שליחה":"המשך";bk.style.display=i===0?"none":"";
+  document.getElementById("nav").style.display=i>LAST?"none":"";err("");window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("back").onclick=()=>show(Math.max(0,cur-1));
+document.getElementById("next").onclick=async()=>{const e=check(cur);if(e){err(e);return}if(cur<LAST){show(cur+1);return}
+  const nx=document.getElementById("next");nx.disabled=true;nx.textContent="שולח…";
+  const a={...A,hp:val("hp"),name:val("name"),more:val("more"),flagNote:val("flagNote"),histNote:val("histNote"),dxNote:val("dxNote"),kmNow:val("kmNow"),kmBefore:val("kmBefore"),kmLong:val("kmLong"),pace:val("pace"),kmGoal:val("kmGoal"),rGoal:val("rGoal"),race:val("race"),win:val("win")};
+  a.kj=KJ.map((it,i)=>{const o=it[1].find(x=>x[0]===A["kj"+i]);return o?o[1]:null});
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"knee",a})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
+    document.getElementById("thx").textContent="תודה, "+a.name.split(" ")[0]+"!";show(LAST+1)}
+  catch(_){nx.disabled=false;nx.textContent="שליחה";err("לא נשלח. בדקי חיבור ונסי שוב")}};
+drawMap();show(0);
+</script>
+</body>
+</html>
