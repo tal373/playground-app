@@ -1067,6 +1067,41 @@ details[open]>summary .mzc{transform:rotate(-135deg);margin-top:5px}
 .xs .xv:empty{display:none}
 #player.v2 #pDone,#player.v2 #pGo,#player.v2 #pPause{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 10px 0 var(--bg),0 -14px 26px var(--bg)}
 .xintro h1{unicode-bidi:plaintext;text-align:right}
+
+/* business tasks */
+.bt-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bt-f{display:flex;gap:6px;flex-wrap:wrap}
+.bt-chip{border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.bt-chip[aria-pressed=true]{background:var(--ink);color:var(--navy);border-color:var(--ink)}
+.bt-add{display:flex;gap:8px}.bt-add input{flex:1;min-width:0;background:#ffffff0d;border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:11px 12px;font:inherit;font-size:15px}
+.bt-add button{flex:none;border-radius:14px;padding:0 16px;background:var(--ink);color:var(--navy);font-weight:800}
+.bt-g{display:flex;flex-direction:column;gap:8px}
+.bt-gh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--c);margin-top:6px}
+.bt-gh small{color:var(--muted);font-weight:600}
+.bt-gh button{margin-inline-start:auto;color:var(--muted);font-size:13px;font-weight:600}
+.bt-r{background:var(--s1);border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;overflow:hidden}
+.bt-rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:11px 12px;width:100%;text-align:start}
+.bt-t{font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.bt-m{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.bt-st{display:inline-block;padding:4px 10px;border-radius:8px;color:#fff;font-weight:700;font-size:12px;background:var(--c);white-space:nowrap}
+.bt-tag{padding:2px 8px;border-radius:6px;background:#ffffff12;color:var(--ink)}
+.bt-who{display:inline-flex;gap:3px}.bt-who i{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--s3);color:var(--ink)}
+.bt-due.late{color:#ff8a8a;font-weight:700}.bt-due.today{color:#fdab3d;font-weight:700}
+.bt-up{display:inline-flex;align-items:center;gap:3px}
+.bt-ed{border-top:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:12px;background:#ffffff05}
+.bt-row{display:flex;flex-direction:column;gap:6px}.bt-row>small{color:var(--muted);font-size:12px;font-weight:600}
+.bt-ch{display:flex;gap:6px;flex-wrap:wrap}
+.bt-ch button{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;color:var(--muted);background:#ffffff08}
+.bt-ch button[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.bt-ch.plain button[aria-pressed=true]{color:var(--navy);background:var(--ink)}
+.bt-ed input[type=text],.bt-ed input[type=date],.bt-ed textarea{width:100%;background:#ffffff0d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:9px 10px;font:inherit;font-size:14px}
+.bt-ed input[type=date]{width:auto;color-scheme:dark}
+.bt-ups{display:flex;flex-direction:column;gap:8px}
+.bt-u{background:#ffffff0a;border-radius:12px;padding:9px 11px}.bt-u small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.bt-u p{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bt-ua{display:flex;gap:8px;align-items:flex-end}.bt-ua textarea{flex:1}.bt-ua button{flex:none;border-radius:12px;padding:9px 14px;background:var(--ink);color:var(--navy);font-weight:800}
+.bt-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.bt-del{color:#ff8a8a;font-weight:700;font-size:13px}
+.bt-empty{color:var(--muted);font-size:14px;padding:6px 2px}
 </style></head><body>
 <div class="app">
   <div class="brand"><img src="pg-logo.png" alt="Playground Studio"><div class="bt"><b>PLAYGROUND</b><small id="bsub">ליווי אישי · טל ליפשטט</small></div><span class="save" id="save">מתחבר…</span><button type="button" class="lang" data-lang data-noi18n>EN</button></div>
@@ -1086,6 +1121,7 @@ details[open]>summary .mzc{transform:rotate(-135deg);margin-top:5px}
   <section class="view" id="v-biz" hidden></section>
   <section class="view" id="v-clients" hidden></section>
   <section class="view" id="v-smy" hidden></section>
+  <section class="view" id="v-tasks" hidden></section>
   <footer class="sig"><img src="pg-logo.png" alt=""><b>PLAYGROUND STUDIO</b><span>ליווי אישי של טל ליפשטט · אימון, תזונה ושיקום</span></footer>
 </div>
 
@@ -1099,6 +1135,7 @@ details[open]>summary .mzc{transform:rotate(-135deg);margin-top:5px}
   <button class="nb" type="button" data-tab="brief" hidden><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6M9 18h3"/></svg>שיעור</button>
   <button class="nb" type="button" data-tab="class" hidden><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM6 6h3M15 6h3v15H6V6M9 12h6M9 16h4"/></svg>שיעור</button>
     <button class="nb" type="button" data-tab="claude" hidden><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>Claude</button>
+  <button class="nb" type="button" data-tab="tasks" hidden><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2"/></svg>משימות</button>
   <button class="nb" type="button" data-tab="coach" hidden><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z"/></svg>דשבורד</button>
 </div></nav>
 
@@ -1331,7 +1368,7 @@ function tr(s){if(!s||!HEB.test(s))return s;let r=look(s);if(r!=null)return r;
   for(const [re,f] of PAT){const m=s.match(re);if(m){const v=f(m);if(v!=null)return v}}
   return gloss(s)||s}
 window.pgT=tr;
-const SKIP="#v-coach,#v-claude,#v-prog,#v-brief,#v-class,#v-studio,#v-coaches,#v-biz,#v-clients,.pvbar,#bfRs,script,style,textarea,[data-noi18n]";
+const SKIP="#v-tasks,#v-coach,#v-claude,#v-prog,#v-brief,#v-class,#v-studio,#v-coaches,#v-biz,#v-clients,.pvbar,#bfRs,script,style,textarea,[data-noi18n]";
 const skip=el=>!el||!!el.closest(SKIP);
 const SET=new WeakMap();
 /* anything the dictionary can't fully translate is hidden, sent to Claude, and shown once translated (and saved for next time) */
@@ -1361,7 +1398,7 @@ function walk(root){if(root.nodeType===3){text(root);return}if(root.nodeType!==1
 let live=false;
 function on(){if(live)return;live=true;L="en";window.pgLang="en";const H=document.documentElement;H.lang="en";H.dir="ltr";document.title="Playground";
   /* coach and owner screens stay Hebrew, right to left */
-  document.querySelectorAll("#v-coach,#v-claude,#v-prog,#v-brief,#v-class,#v-studio,#v-coaches,#v-biz,#v-clients,.pvbar").forEach(e=>{e.dir="rtl";e.lang="he"});
+  document.querySelectorAll("#v-tasks,#v-coach,#v-claude,#v-prog,#v-brief,#v-class,#v-studio,#v-coaches,#v-biz,#v-clients,.pvbar").forEach(e=>{e.dir="rtl";e.lang="he"});
   try{if(typeof DN!=="undefined"&&DN[0]!=="Sun")DN.splice(0,7,"Sun","Mon","Tue","Wed","Thu","Fri","Sat")}catch(e){}
   window.pgT=tr;btns();walk(document.body);hold("warm","",()=>{});
   new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")text(m.target);else if(m.type==="attributes")attr(m.target,m.attributeName);else m.addedNodes.forEach(walk)}})
@@ -1566,7 +1603,7 @@ function render(){if(!booted)return;{const n=Date.now();if(n-RCT>1000){RCT=n;RCN
   if(memPv){renderStudioMe();return}
   if(!isOwner&&!isCoach&&!prof){renderWelcome();return}
   applyPause();
-  try{({today:renderToday,workout:renderWorkout,menu:renderMenu,measure:renderMeasure,coach:renderCoach,claude:renderClaude,class:renderClass,studio:renderStudio,coaches:renderCoaches,brief:renderBrief,prog:renderProg,biz:renderBiz,clients:renderClients,smy:renderSmy})[tab]()}catch(e){viewFail(tab,e);return}
+  try{({today:renderToday,workout:renderWorkout,menu:renderMenu,measure:renderMeasure,coach:renderCoach,claude:renderClaude,class:renderClass,studio:renderStudio,coaches:renderCoaches,brief:renderBrief,prog:renderProg,biz:renderBiz,clients:renderClients,smy:renderSmy,tasks:renderTasks})[tab]()}catch(e){viewFail(tab,e);return}
   const TT={workout:["ליווי אישי","--mes"],menu:["התפריט שלי","--warn"],measure:["מדדים","--wk"],smy:["שיעורי קבוצה","--hot"]},trn=!!prof&&(tab==="today"||!!TT[tab]);
   if(trn){$("nav").hidden=true;if(TT[tab]){const v=$("v-"+tab);if(!v.querySelector(":scope>.sec-top"))v.insertAdjacentHTML("afterbegin",`<div class="sec-top" style="--c:var(${TT[tab][1]})"><button type="button" class="sec-bk" data-home="1" aria-label="חזרה למסך הבית"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>${TT[tab][0]}</h2></div>`)}}
   else if((isOwner||isCoach)&&!memPv)$("nav").hidden=false;if(isOwner&&!preview&&DASH.includes(tab))dashSeg()}
@@ -1582,7 +1619,7 @@ async function enterMemberView(aid){if(!isOwner||!window.pgMember)return;toast("
   memSave={MEM,MEMst,CPV,LEADM,MEMS,tab,SRC2,SLK};MEM=v;SRC2=v.recent||[];SLK=null;MEMS=v.inc===true?"in":v.inc===false?"out":"pending";MEMst=2;CPV=await pgMember.preview();LEADM={};
   BM={};if(v.uid){try{const s2=await db.collection(`t/${v.uid}/leads`).get();s2.docs.forEach(d=>LEADM[d.id]=d.data())}catch(e){}try{const s3=await db.collection(`t/${v.uid}/bm`).get();s3.docs.forEach(d=>BM[d.id]=d.data())}catch(e){}}
   memPv={aid,name:v.name||""};const b=$("pvbar");b.querySelector("b").textContent=`שיקוף · ${memPv.name} (מתאמן סטודיו)${MEMS==="in"?"":MEMS==="out"?" · מסומן לא":" · עוד לא אושר"}`;b.hidden=false;
-  tab="today";["workout","menu","measure","coach","claude","class","studio","coaches","brief","prog","biz","clients"].forEach(t=>$("v-"+t).hidden=true);$("v-today").hidden=false;render();window.scrollTo(0,0)}
+  tab="today";["workout","menu","measure","coach","claude","class","studio","coaches","brief","prog","biz","clients","tasks"].forEach(t=>$("v-"+t).hidden=true);$("v-today").hidden=false;render();window.scrollTo(0,0)}
 function exitMemberView(){const m=memSave||{};memPv=null;SRC2=m.SRC2||[];SLK=null;MEM=m.MEM||null;MEMst=m.MEMst||0;CPV=m.CPV||[];LEADM=m.LEADM||{};MEMS=m.MEMS||"none";$("pvbar").hidden=true;$("nav").hidden=false;go("clients")}
 const UPS=[["menu","תפריט ותזונה אישית","תפריט שבנוי בשבילך, מעקב יומי פשוט, מתכונים והתאמות מטל לאורך הדרך.","M4 11h16a8 8 0 0 1-16 0zM12 3v4M8 5v2M16 5v2"],
   ["home","תכנית אימונים אישית לבית או לחדר כושר","אימונים לימים בלי סטודיו, בבית או בחדר כושר, עם סרטון לכל תרגיל, טיימר ומעקב התקדמות.","M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],
@@ -2986,7 +3023,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
   const chs=t.closest("[data-ch]");if(chs){const id=chs.dataset.ch;updDay(sel,d=>{d.h[id]=chs.dataset.v});render();return}
   const cp=t.closest("[data-chips]");if(cp){const id=cp.dataset.chips,v=cp.dataset.v;updDay(sel,d=>{const a=d.h[id]||[];d.h[id]=a.includes(v)?a.filter(x=>x!==v):[...a,v]});render();return}});
 $("v-today").addEventListener("input",ev=>{const t=ev.target;if(t.id==="note"){const v=t.value;updDay(sel,d=>{d.note=v})}else if(t.dataset&&t.dataset.num){const id=t.dataset.num,n=Math.round(+t.value);updDay(sel,d=>{if(n>0)d.h[id]=Math.min(n,200000);else delete d.h[id]})}});
-function go(t){if(t==="today"&&tab==="today")TSEC=null;tab=t;document.body.classList.toggle("clsOn",t==="class");["today","workout","menu","measure","coach","claude","class","studio","coaches","brief","prog","biz","clients","smy"].forEach(v=>$("v-"+v).hidden=v!==t);if(t==="prog"&&stLoaded)loadStudio();if(t==="brief"&&bfLoaded)loadBriefs();if(["class","studio","coaches"].includes(t)&&stLoaded)loadStudio();
+function go(t){if(t==="today"&&tab==="today")TSEC=null;tab=t;document.body.classList.toggle("clsOn",t==="class");["today","workout","menu","measure","coach","claude","class","studio","coaches","brief","prog","biz","clients","smy","tasks"].forEach(v=>$("v-"+v).hidden=v!==t);if(t==="prog"&&stLoaded)loadStudio();if(t==="brief"&&bfLoaded)loadBriefs();if(["class","studio","coaches"].includes(t)&&stLoaded)loadStudio();
   document.querySelectorAll(".nb").forEach(b=>b.setAttribute("aria-current",(b.dataset.tab===t||(b.dataset.tab==="coach"&&DASH.includes(t)))?"page":"false"));
   if(t==="coach"&&coachAt&&Date.now()-coachAt>60000)loadCoach();dirty=false;render();window.scrollTo(0,0)}
 setInterval(()=>{if(tab==="coach"&&isOwner&&!document.hidden)loadCoach()},120000);
@@ -3769,6 +3806,59 @@ function renderProg0(){const v=$("v-prog");
   </div>`}
 $("v-prog").addEventListener("click",ev=>{const d=ev.target.closest("[data-pgsd]");if(d){pgSel=winIds(WD).find(id=>WD[id].date===d.dataset.pgsd);render();return}const s=ev.target.closest("[data-pgs]");if(s){pgSel=s.dataset.pgs;render()}});
 
+/* ===== business tasks board (admins: Tal + Shimon) ===== */
+let BT=null,btU=null,btOpen=null,btF="open",btDel=null,btDone=false,btNewT="";
+const BT_ST=[["todo","לא התחיל","#7d8aa0"],["work","בעבודה","#e8931f"],["stuck","תקוע","#e2445c"],["done","בוצע","#00b36b"]];
+const BT_TY=["שיווק","תפעול","כספים","צוות","לקוחות","מערכות","אחר"];
+const BT_WHO=[["tal","טל"],["shimon","שמעון"]];
+const btStO=k=>BT_ST.find(x=>x[0]===k)||BT_ST[0];
+const btMe=()=>{const e=String((window.pgMember&&pgMember.email())||"").toLowerCase();return e.startsWith("shimon")?"shimon":e.startsWith("lipshtat")?"tal":""};
+const btNm=k=>(BT_WHO.find(x=>x[0]===k)||[,k||""])[1];
+function btLoad(){if(btU||!db)return;btU=db.collection("bt").onSnapshot(s=>{const n={};s.docs.forEach(d=>n[d.id]=d.data());BT=n;if(tab==="tasks"&&!typing())render();else if(tab==="tasks")dirty=true},()=>{BT=BT||{};if(tab==="tasks")render()})}
+async function btSave(id,patch,msg){const cur=BT[id]||{};const nx={...cur,...patch,upd:new Date().toISOString()};BT[id]=nx;render();
+  try{await db.doc(`bt/${id}`).set(nx);if(msg)toast(msg)}catch(e){BT[id]=cur;render();toast("לא נשמר")}}
+function renderTasks(){const v=$("v-tasks");if(!isOwner||preview){go("coach");return}
+  if(!BT){v.innerHTML=`<div class="card"><div class="empty">טוען…</div></div>`;btLoad();return}
+  const me=btMe(),all=Object.entries(BT),dueKey=t=>t.due||"9999";
+  const F=([,t])=>btF==="mine"?(!t.own||!t.own.length||t.own.includes(me)):btF==="tal"||btF==="shimon"?(t.own||[]).includes(btF):true;
+  const list=all.filter(F),open=list.filter(([,t])=>t.st!=="done"),late=open.filter(([,t])=>t.due&&t.due<TODAY).length;
+  const row=([id,t])=>{const so=btStO(t.st),on=btOpen===id,ups=t.ups||[],dc=t.due?(t.due<TODAY&&t.st!=="done"?"late":t.due===TODAY?"today":""):"";
+    return `<div class="bt-r" style="--c:${so[2]}"><button type="button" class="bt-rh" data-bto="${esc(id)}" aria-expanded="${on}">
+      <span class="bt-t">${esc(t.t||"")}</span><span class="bt-st">${esc(so[1])}</span>
+      <span class="bt-m">${t.type?`<span class="bt-tag">${esc(t.type)}</span>`:""}${t.due?`<span class="bt-due ${dc}">${esc(t.due===TODAY?"היום":fmt(t.due))}</span>`:""}${(t.own||[]).length?`<span class="bt-who">${t.own.map(o=>`<i title="${esc(btNm(o))}">${esc(btNm(o).slice(0,1))}</i>`).join("")}</span>`:""}${ups.length?`<span class="bt-up">💬 ${ups.length}</span>`:""}</span></button>
+      ${on?`<div class="bt-ed" data-bte="${esc(id)}">
+        <div class="bt-row"><small>משימה</small><input type="text" data-btf="t" value="${esc(t.t||"")}"></div>
+        <div class="bt-row"><small>סטטוס</small><div class="bt-ch">${BT_ST.map(([k,l,c])=>`<button type="button" style="--c:${c}" data-bts="${k}" aria-pressed="${(t.st||"todo")===k}">${l}</button>`).join("")}</div></div>
+        <div class="bt-row"><small>אחראי</small><div class="bt-ch plain">${BT_WHO.map(([k,l])=>`<button type="button" data-btw="${k}" aria-pressed="${(t.own||[]).includes(k)}">${l}</button>`).join("")}</div></div>
+        <div class="bt-row"><small>סוג משימה</small><div class="bt-ch plain">${BT_TY.map(k=>`<button type="button" data-bty="${esc(k)}" aria-pressed="${t.type===k}">${esc(k)}</button>`).join("")}</div></div>
+        <div class="bt-row"><small>תאריך יעד</small><input type="date" data-btf="due" value="${esc(t.due||"")}"></div>
+        <div class="bt-row"><small>עדכונים</small><div class="bt-ups">${ups.length?ups.slice().reverse().map(u=>`<div class="bt-u"><small>${esc(btNm(u.by)||u.by||"")} · ${esc(fmt(String(u.at||"").slice(0,10)))} ${esc(String(u.at||"").slice(11,16))}</small><p>${esc(u.tx||"")}</p></div>`).join(""):`<div class="bt-empty">אין עדכונים עדיין</div>`}</div>
+          <div class="bt-ua"><textarea rows="2" data-btu placeholder="כתבו עדכון…"></textarea><button type="button" data-btua="${esc(id)}">עדכון</button></div></div>
+        <div class="bt-foot"><span>נפתח ע״י ${esc(btNm(t.by)||"")}${t.at?" · "+esc(fmt(String(t.at).slice(0,10))):""}</span><button type="button" class="bt-del" data-btd="${esc(id)}">${btDel===id?"למחוק לגמרי? לחצו שוב":"מחיקה"}</button></div>
+      </div>`:""}</div>`};
+  const grp=k=>{const so=btStO(k),rs=list.filter(([,t])=>(t.st||"todo")===k).sort((a,b)=>k==="done"?String(b[1].doneAt||"").localeCompare(String(a[1].doneAt||"")):dueKey(a[1]).localeCompare(dueKey(b[1])));
+    if(k==="done")return `<div class="bt-g"><div class="bt-gh" style="--c:${so[2]}">${so[1]} <small>${rs.length}</small><button type="button" data-btdn>${btDone?"הסתרה":"הצגה"}</button></div>${btDone?rs.map(row).join("")||`<div class="bt-empty">אין</div>`:""}</div>`;
+    return rs.length?`<div class="bt-g"><div class="bt-gh" style="--c:${so[2]}">${so[1]} <small>${rs.length}</small></div>${rs.map(row).join("")}</div>`:""};
+  v.innerHTML=`<div class="sh"><h2>משימות עסק</h2><span>${open.length} פתוחות${late?` · <b style="color:#ff8a8a">${late} באיחור</b>`:""}</span></div>
+  <div class="bt-add"><input type="text" id="btNew" placeholder="+ משימה חדשה" autocomplete="off" value="${esc(btNewT)}"><button type="button" id="btAdd">הוספה</button></div>
+  <div class="bt-f">${[["open","הכול"],["mine","שלי"],["tal","טל"],["shimon","שמעון"]].map(([k,l])=>`<button type="button" class="bt-chip" data-btfl="${k}" aria-pressed="${btF===k}">${l}</button>`).join("")}</div>
+  ${["stuck","work","todo"].map(grp).join("")||""}${open.length?"":`<div class="card"><div class="empty">אין משימות פתוחות</div></div>`}${grp("done")}`;
+  const add=async()=>{const i=$("btNew"),t=i.value.trim();if(!t)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),d={t,st:"todo",own:me?[me]:[],type:"",due:"",ups:[],by:me,at:new Date().toISOString()};btNewT="";BT[id]=d;btOpen=id;i.value="";render();
+    try{await db.doc(`bt/${id}`).set(d);toast("נוספה ✓")}catch(e){delete BT[id];render();toast("לא נשמר")}};
+  $("btAdd").onclick=add;$("btNew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};$("btNew").oninput=e=>{btNewT=e.target.value}}
+$("v-tasks").addEventListener("click",async ev=>{const g=s=>ev.target.closest(s);let el;
+  if(el=g("[data-btfl]")){btF=el.dataset.btfl;render();return}
+  if(el=g("[data-btdn]")){btDone=!btDone;render();return}
+  if(el=g("[data-bto]")){btOpen=btOpen===el.dataset.bto?null:el.dataset.bto;btDel=null;render();return}
+  const box=ev.target.closest("[data-bte]");if(!box)return;const id=box.dataset.bte,t=BT[id];if(!t)return;
+  if(el=g("[data-bts]")){const st=el.dataset.bts;if(st===t.st)return;const me=btMe(),ups=[...(t.ups||[]),{by:me,at:new Date().toISOString(),tx:"סטטוס: "+btStO(st)[1]}];await btSave(id,{st,ups,doneAt:st==="done"?new Date().toISOString():""},st==="done"?"בוצע ✓":"");return}
+  if(el=g("[data-btw]")){const k=el.dataset.btw,o=new Set(t.own||[]);o.has(k)?o.delete(k):o.add(k);await btSave(id,{own:[...o]});return}
+  if(el=g("[data-bty]")){const k=el.dataset.bty;await btSave(id,{type:t.type===k?"":k});return}
+  if(el=g("[data-btua]")){const ta=box.querySelector("[data-btu]"),tx=ta.value.trim();if(!tx){ta.focus();return}ta.value="";ta.blur();await btSave(id,{ups:[...(t.ups||[]),{by:btMe(),at:new Date().toISOString(),tx}]},"העדכון נשמר ✓");return}
+  if(el=g("[data-btd]")){if(btDel!==id){btDel=id;render();return}btDel=null;btOpen=null;const cur=BT[id];delete BT[id];render();try{await db.doc(`bt/${id}`).delete();toast("נמחקה")}catch(e){BT[id]=cur;render();toast("לא נמחקה")}}});
+$("v-tasks").addEventListener("change",async ev=>{const f=ev.target.closest&&ev.target.closest("[data-btf]"),box=f&&f.closest("[data-bte]");if(!box)return;const id=box.dataset.bte,t=BT[id];if(!t)return;
+  const k=f.dataset.btf,val=f.value.trim();if(k==="t"&&!val){f.value=t.t||"";return}if((t[k]||"")===val)return;await btSave(id,{[k]:val},"נשמר ✓")});
+
 /* ===== owner preview ===== */
 const NB=t=>document.querySelector(`.nb[data-tab="${t}"]`);
 function fill(store,src){Object.keys(store).forEach(k=>delete store[k]);Object.assign(store,JSON.parse(JSON.stringify(src||{})))}
@@ -3782,10 +3872,10 @@ async function pvStudio(id){const c=C[id];pvMemSave={MEM,MEMst,CPV,MEMS,SRC2};ME
 async function enterPreview(id){const c=C[id];if(!c||!c.prof)return;if(window.pgPreviewLang){let l;try{const t=await db.doc(`t/${id}`).get();if(t.exists)l=(t.data()||{}).lang}catch(e){}pgPreviewLang(l)}preview=id;uid=id;prof=c.prof;pvStudio(id);
   fill(W,c.wo);fill(MSG,c.msgs);fill(body,c.body||{});fill(days,c.days);fill(weigh,c.weigh);fill(weekly,c.weekly);fill(wlog,c.wlog);fill(photos,{});
   liveU.forEach(f=>{try{f()}catch(e){}});liveU=c.pend?[]:subscribeAll();
-  ["today","workout","menu","measure"].forEach(t=>NB(t).hidden=false);NB("coach").hidden=true;NB("claude").hidden=true;NB("class").hidden=true;NB("brief").hidden=true;NB("prog").hidden=true;
+  ["today","workout","menu","measure"].forEach(t=>NB(t).hidden=false);NB("coach").hidden=true;NB("tasks").hidden=true;NB("claude").hidden=true;NB("class").hidden=true;NB("brief").hidden=true;NB("prog").hidden=true;
   const b=$("pvbar");b.querySelector("b").textContent=c.pend?`שיקוף · ${nameOf(id)} · לפני הרשמה`:`שיקוף חי · ${nameOf(id)}`;b.hidden=false;sel=TODAY;woSel=null;go("today")}
 function exitPreview(){if(window.pgLang==="en"&&(isOwner||isCoach)){location.reload();return}if(window.pgPreviewEnd)pgPreviewEnd();if(pvMemSave){({MEM,MEMst,CPV,MEMS,SRC2}=pvMemSave);pvMemSave=null}NB("smy").hidden=true;if(isCoach){NB("class").hidden=false;NB("brief").hidden=false;NB("prog").hidden=false}liveU.forEach(f=>{try{f()}catch(e){}});liveU=[];if(preview&&C[preview]&&C[preview].pend)delete C[preview];preview=null;uid=ownerUid;prof=null;[W,MSG,days,weigh,weekly,wlog,photos,body].forEach(s=>fill(s,{}));
-  $("pvbar").hidden=true;["today","workout","menu","measure"].forEach(t=>NB(t).hidden=true);NB("coach").hidden=false;const bk=pvFrom||"coach";pvFrom=null;go(bk)}
+  $("pvbar").hidden=true;["today","workout","menu","measure"].forEach(t=>NB(t).hidden=true);NB("coach").hidden=false;NB("tasks").hidden=false;const bk=pvFrom||"coach";pvFrom=null;go(bk)}
 $("pvbar").querySelector("button").onclick=()=>memPv?exitMemberView():coachPv?exitCoachView():exitPreview();
 
 function subscribeAll(){const U=[],k=f=>{if(typeof f==="function")U.push(f)};
@@ -3810,7 +3900,7 @@ let liveU=[];
   if(!db){setSave("לא מחובר","err");renderWelcome();return}
   if((isOwner||isCoach)&&window.pgStaff&&pgStaff())return;
   if(window.PG_ENTRY==="coach"){const b=document.getElementById("bsub");if(b)b.textContent="צוות המאמנים";if(!isOwner&&!isCoach&&uid){$("nav").hidden=true;["workout","menu","measure","coach"].forEach(v=>$("v-"+v).hidden=true);$("v-today").hidden=false;$("v-today").innerHTML=`<div class="card"><div class="empty">זו האפליקציה של מאמני פלייגראונד. המתאמנים נכנסים לאפליקציה הרגילה: <a href="./">פלייגראונד</a></div></div>`;setSave("מחובר ✓","ok");return}}
-  if(isOwner){$("nav").hidden=false;document.querySelector('.nb[data-tab="coach"]').hidden=false;
+  if(isOwner){$("nav").hidden=false;document.querySelector('.nb[data-tab="coach"]').hidden=false;NB("tasks").hidden=false;
     if(isCoach){NB("class").hidden=false;NB("brief").hidden=false;NB("prog").hidden=false}
     ["today","workout","menu","measure"].forEach(t=>document.querySelector(`.nb[data-tab="${t}"]`).hidden=true);if(CLW){try{history.replaceState(null,"",location.pathname)}catch(e){}dashLast="clients";go("clients");return}if(!(isCoach&&openRep()))go(window.PG_ENTRY==="coach"?"brief":"coach");return}
   if(isCoach&&uid){$("nav").hidden=false;["today","workout","menu","measure"].forEach(t=>NB(t).hidden=true);NB("class").hidden=false;NB("brief").hidden=false;NB("prog").hidden=false;setSave("מחובר ✓","ok");if(!openRep())go("brief");return}
