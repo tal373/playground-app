@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>פלייגראונד · מתחילים כאן</title>
+<meta name="description" content="חצי דקה, כמה לחיצות, ואנחנו חוזרים אליך עם המסלול שמתאים לך בפלייגראונד.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111F;--card:#0C1B33;--line:#1A3360;--muted:#A7B6D0;--soft:#C3CEE2;--blue:#2E63FF;--sky:#8DB4FF;--warn:#F5B84B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:'Heebo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 128px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 18px}
+header img{height:34px;width:auto;display:block}
+.step-n{font-size:13px;color:var(--muted);font-weight:700}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s}
+.hero{padding:6px 0 4px}
+.disp{font-family:'Karantina','Heebo',sans-serif;font-weight:700;line-height:.9;font-size:clamp(54px,14vw,84px)}
+.disp span{color:var(--sky)}
+.lead{font-size:17px;line-height:1.7;color:var(--soft);margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--soft)}
+.step{display:none}.step.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sky)}
+.step h2{font-size:28px;font-weight:900;margin:6px 0 4px}
+.why{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:14px}
+.q>.ql{display:block;font-size:17px;font-weight:800;line-height:1.45}
+.q .hint{font-size:14px;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;font:inherit;font-size:15px;font-weight:500;color:#fff;background:transparent;border:1.5px solid #34507F;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);font-weight:700}
+.chips.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.chips.days .chip{padding:0}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts .chip{border-radius:16px;min-height:58px;padding:10px 16px;text-align:right;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.opts .chip b{font-size:16px;font-weight:700}
+.opts .chip small{font-size:13.5px;color:var(--muted);font-weight:400}
+.opts .chip[aria-pressed="true"] small{color:#DCE6FF}
+label.fl{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-top:14px}
+label.fl:first-of-type{margin-top:12px}
+input[type=text],input[type=tel],textarea{width:100%;margin-top:8px;background:var(--bg);border:1px solid #2A4475;border-radius:14px;color:#fff;font:inherit;font-size:16px;padding:13px 14px;min-height:50px}
+textarea{resize:vertical;min-height:88px;line-height:1.55;display:block}
+input::placeholder,textarea::placeholder{color:#7F91B3}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.sub{display:none}.sub.on{display:block}
+.ql2{display:block;font-size:15px;font-weight:700;color:var(--soft);margin-top:16px}
+.err{color:#FF8A8A;font-size:14px;font-weight:700;margin-top:12px;min-height:20px}
+.nav{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(7,17,31,.96) 30%);padding:22px 16px calc(16px + env(safe-area-inset-bottom))}
+.nav div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{appearance:none;font:inherit;border:0;border-radius:99px;min-height:56px;font-size:17px;font-weight:800;cursor:pointer;padding:0 22px}
+.btn-p{background:var(--blue);color:#fff;flex:1}.btn-p:disabled{opacity:.6}
+.btn-o{background:transparent;color:#fff;border:1.5px solid #34507F}
+.hp{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.fine{font-size:13px;color:var(--muted);line-height:1.6;margin-top:16px}
+.fine a{color:var(--sky)}
+.done{padding:26px 0 0}
+.done .disp{font-size:clamp(48px,12vw,72px)}
+.plan{margin-top:22px;display:grid;gap:10px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.pl i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--line);color:var(--sky);font-size:14px;font-weight:800}
+.pl b{display:block;font-size:16.5px;font-weight:800;line-height:1.4}
+.pl span{display:block;font-size:14.5px;color:var(--soft);line-height:1.6;margin-top:2px}
+.pl.w{border-color:#6B5320}.pl.w i{background:#3A2E12;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="pg-logo.png" alt="Playground"><span class="step-n" id="sn"></span></header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<form id="f" novalidate>
+<input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="step on">
+<div class="hero">
+<p class="eyebrow">PLAYGROUND · מתחילים כאן</p>
+<h1 class="disp" style="margin-top:10px">מוצאים לך<br><span>את המסלול.</span></h1>
+<p class="lead">כמה לחיצות, ואנחנו יודעים מה מתאים לך: קבוצה קטנה, אימון אישי, ליווי או תזונה. חוזרים אליך בשעה שנוחה לך, עם הצעה מדויקת.</p>
+<div class="meta"><span>חצי דקה</span><span>הכול בלחיצה</span><span>בלי התחייבות</span></div>
+</div>
+</section>
+
+<section class="step">
+<p class="eyebrow">1 · מה מחפשים</p><h2>מה מעניין אותך</h2>
+<p class="why">אפשר לסמן כמה. אם לא ברור, יש גם אפשרות כזו.</p>
+<div class="q"><span class="ql">במה להתחיל?</span>
+<div class="opts" data-k="interest" data-none="עוד לא בטוח">
+<button type="button" class="chip" data-v="אימוני קבוצה"><b>אימוני קבוצה</b><small>קבוצה קטנה, עד 6 מתאמנים, עם מאמן צמוד</small></button>
+<button type="button" class="chip" data-v="אימון אישי"><b>אימון אישי</b><small>אחד על אחד בסטודיו</small></button>
+<button type="button" class="chip" data-v="אימון זוגי"><b>אימון זוגי</b><small>שניים עם מאמן</small></button>
+<button type="button" class="chip" data-v="ליווי אישי"><b>ליווי אישי עם תכנית אימון</b><small>תכנית שנבנית בשבילך, עם מעקב באפליקציה</small></button>
+<button type="button" class="chip" data-v="תזונה"><b>ליווי תזונה</b><small>תפריט אישי ומעקב</small></button>
+<button type="button" class="chip" data-v="טיפול ספורט"><b>טיפול ספורט</b><small>כאב, פציעה או עומס שצריך לשחרר</small></button>
+<button type="button" class="chip" data-v="עוד לא בטוח"><b>עוד לא בטוח</b><small>נעזור לבחור</small></button>
+</div></div>
+<div class="q"><span class="ql">מה המטרה המרכזית?</span><div class="chips" data-k="goal" data-one="1" data-o="להתחזק|לרדת במשקל או להתחטב|לצאת מכאב או לחזור מפציעה|לשפר ביצועים בספורט|להיכנס לשגרה"></div></div>
+<div class="q"><span class="ql">איפה נמצאים היום?</span><div class="chips" data-k="exp" data-one="1" data-o="מתחילים מאפס|חוזרים אחרי הפסקה|מתאמנים קבוע"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">2 · גוף וזמן</p><h2>כדי שנתאים נכון</h2>
+<p class="why">שתי שאלות קצרות. פירוט מלא נבקש רק אחרי שנקבע.</p>
+<div class="q"><span class="ql">יש כאב או פציעה שכדאי שנדע עליהם?</span><div class="chips" data-k="pain" data-one="1" data-o="לא|כן"></div>
+<div class="sub" id="painSub"><span class="ql2">איפה? אפשר כמה</span><div class="chips" data-k="areas" data-o="צוואר|כתף|גב עליון|גב תחתון|מרפק או שורש כף יד|ירך או מפשעה|ברך|קרסול או כף רגל"></div><label class="ql2" for="painNote">רוצה לפרט? <span style="font-weight:400;color:var(--muted)">לא חובה</span></label><textarea id="painNote" name="painNote" maxlength="400" rows="3" placeholder="מה קרה, ממתי, ומה מחמיר את זה"></textarea></div></div>
+<div class="q"><span class="ql">מתי נוח לך להתאמן?<div class="hint">אפשר כמה</div></span><span class="ql2">ימים</span><div class="chips days" data-k="days" data-o="א׳|ב׳|ג׳|ד׳|ה׳|ו׳"></div>
+<span class="ql2">שעות</span><div class="chips" data-k="times" data-o="בוקר מוקדם · 6:30|בוקר · 8:00 עד 10:00|צהריים|ערב · 18:30 עד 20:30"></div></div>
+</section>
+
+<section class="step">
+<p class="eyebrow">3 · חוזרים אליך</p><h2>איך ומתי ליצור קשר</h2>
+<p class="why">אדם מהצוות חוזר אליך, לא בוט.</p>
+<div class="q"><span class="ql">פרטים</span>
+<label class="fl" for="name">שם מלא</label><input type="text" id="name" name="name" autocomplete="name" maxlength="80">
+<label class="fl" for="phone">טלפון</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20" placeholder="050-0000000"></div>
+<div class="q"><span class="ql">איך נוח לך?</span><div class="chips" data-k="via" data-one="1" data-o="וואטסאפ|שיחת טלפון"></div>
+<span class="ql" style="margin-top:20px">מתי נוח שניצור קשר?<div class="hint">אפשר כמה</div></span><div class="chips" data-k="when" data-o="בוקר · 8 עד 12|צהריים · 12 עד 16|אחר הצהריים · 16 עד 19|ערב · 19 עד 21"></div></div>
+<div class="q"><span class="ql">איך הגעת אלינו?<div class="hint">לא חובה</div></span><div class="chips" data-k="src" data-one="1" data-o="המלצה|אינסטגרם|גוגל|עברתי ליד הסטודיו|אחר"></div></div>
+<p class="fine">הפרטים נשמרים בפלייגראונד בלבד ומשמשים כדי לחזור אליך. <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+</section>
+
+<section class="step"><div class="done">
+<p class="eyebrow">קיבלנו</p>
+<h1 class="disp" style="margin-top:10px"><span id="thx">תודה</span>,<br>זה אצלנו.</h1>
+<p class="lead" id="back-line"></p>
+<div class="plan" id="plan"></div>
+<p class="fine">טעות בפרטים? אפשר למלא שוב, נתייחס לאחרון.</p>
+</div></section>
+
+<div class="err" id="err" role="alert"></div>
+</form>
+</div>
+<nav class="nav" id="nav"><div><button type="button" class="btn btn-o" id="back">חזרה</button><button type="button" class="btn btn-p" id="next">מתחילים</button></div></nav>
+
+<script>
+const API="https://rrqngqxrcvhaeeudrhjz.supabase.co/functions/v1/start-submit";
+const A={};
+document.querySelectorAll(".chips[data-o]").forEach(g=>{g.innerHTML=g.dataset.o.split("|").map(o=>`<button type="button" class="chip">${o}</button>`).join("")});
+document.querySelectorAll(".chips,.opts").forEach(g=>{g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));
+  const V=b=>b.dataset.v||b.textContent.trim();
+  g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=g.dataset.k,one=g.dataset.one,none=g.dataset.none,v=V(b);
+    if(one){g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b&&b.getAttribute("aria-pressed")!=="true"?"true":"false"))}
+    else{const on=b.getAttribute("aria-pressed")==="true";
+      if(!on&&none&&v===none)g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+      if(!on&&none&&v!==none)g.querySelectorAll(".chip").forEach(x=>{if(V(x)===none)x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed",on?"false":"true")}
+    const sel=[...g.querySelectorAll('[aria-pressed="true"]')].map(V);A[k]=one?(sel[0]||""):sel;err("");
+    if(k==="pain"){document.getElementById("painSub").classList.toggle("on",A.pain==="כן");if(A.pain!=="כן"){A.areas=[];document.querySelectorAll('[data-k="areas"] .chip').forEach(x=>x.setAttribute("aria-pressed","false"))}}})});
+const f=document.getElementById("f"),val=n=>(f.elements[n]&&f.elements[n].value||"").trim();
+function err(t){document.getElementById("err").textContent=t||""}
+const S=[...document.querySelectorAll(".step")],LAST=3;let cur=0;
+const phoneOk=p=>{const d=p.replace(/\D/g,"");return d.length>=9&&d.length<=13};
+function check(s){
+  if(s===1){if(!(A.interest||[]).length)return "מסמנים לפחות דבר אחד שמעניין";if(!A.goal)return "מסמנים מטרה אחת"}
+  if(s===2){if(!A.pain)return "מסמנים אם יש כאב או פציעה";if(A.pain==="כן"&&!(A.areas||[]).length)return "מסמנים איפה"}
+  if(s===3){if(!val("name"))return "חסר שם";if(!phoneOk(val("phone")))return "חסר טלפון תקין";if(!A.via)return "מסמנים וואטסאפ או שיחה"}
+  return ""}
+function show(i){cur=i;S.forEach((x,j)=>x.classList.toggle("on",j===i));
+  document.getElementById("bar").style.width=(Math.min(i,LAST)/LAST*100)+"%";document.getElementById("sn").textContent=i>0&&i<=LAST?`שלב ${i} מתוך ${LAST}`:"";
+  const nx=document.getElementById("next"),bk=document.getElementById("back");nx.textContent=i===0?"מתחילים":i===LAST?"שליחה":"המשך";bk.style.display=i===0?"none":"";
+  document.getElementById("nav").style.display=i>LAST?"none":"";err("");window.scrollTo({top:0,behavior:"smooth"})}
+function plan(a){const I=a.interest||[],has=x=>I.includes(x),out=[];
+  if(a.pain==="כן")out.push(["w","קודם מבינים את הכאב",`לפני שמשבצים, שיחה קצרה על ${(a.areas||[]).join(", ")}. ככה מתחילים נכון ולא מחמירים.`]);
+  if(has("אימוני קבוצה"))out.push(["","אימון ניסיון בקבוצה","קבוצה קטנה, עד 6 מתאמנים. נתאם שעה מתוך מה שסימנת."]);
+  if(has("אימון אישי")||has("אימון זוגי"))out.push(["",has("אימון זוגי")&&!has("אימון אישי")?"אימון היכרות זוגי":"אימון היכרות אישי","נכיר, נבדוק איפה הגוף נמצא, ונבנה מזה את ההמשך."]);
+  if(has("ליווי אישי")||has("תזונה"))out.push(["","שיחת התאמה לליווי",has("ליווי אישי")&&has("תזונה")?"אימון ותזונה יחד. אחרי השיחה ממלאים בריף מלא ומקבלים תכנית.":has("תזונה")?"אחרי השיחה ממלאים בריף תזונה מלא ומקבלים תפריט אישי.":"אחרי השיחה ממלאים בריף מלא ומקבלים תכנית אישית."]);
+  if(has("טיפול ספורט")&&a.pain!=="כן")out.push(["","טיפול ספורט","נתאם מועד לטיפול בסטודיו."]);
+  if(!out.length||has("עוד לא בטוח"))out.push(["","בוחרים יחד","נשמע מה המטרה ונציע את המסלול שהכי מתאים."]);
+  return out.map((p,i)=>`<div class="pl${p[0]?" w":""}"><i>${i+1}</i><div><b>${p[1]}</b><span>${p[2]}</span></div></div>`).join("")}
+document.getElementById("back").onclick=()=>show(Math.max(0,cur-1));
+document.getElementById("next").onclick=async()=>{const e=check(cur);if(e){err(e);return}if(cur<LAST){show(cur+1);return}
+  const nx=document.getElementById("next");nx.disabled=true;nx.textContent="שולח…";
+  const a={...A,hp:val("hp"),name:val("name"),phone:val("phone"),painNote:A.pain==="כן"?val("painNote"):"",ref:new URLSearchParams(location.search).get("s")||""};
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
+    document.getElementById("thx").textContent=a.name.split(" ")[0];
+    const w=(a.when||[]).map(x=>x.split(" · ")[0]);
+    document.getElementById("back-line").textContent=`נחזור אליך ${a.via==="וואטסאפ"?"בוואטסאפ":"בשיחת טלפון"}${w.length?" ב"+w.join(" או ב"):""}. זה הכיוון שנראה לנו מתאים לפי מה שסימנת:`;
+    document.getElementById("plan").innerHTML=plan(a);show(LAST+1)}
+  catch(_){nx.disabled=false;nx.textContent="שליחה";err("לא נשלח. בודקים חיבור ומנסים שוב")}};
+f.addEventListener("submit",e=>e.preventDefault());
+show(0);
+</script>
+</body>
+</html>
