@@ -1516,6 +1516,7 @@ window.pgMember={async link(k){try{const {data}=await SB.functions.invoke("membe
   email(){return (me&&me.email)||""},
   async recent(){try{const {data,error}=await SB.rpc("my_recent_classes");return error?[]:(data||[])}catch(e){return []}},
   async view(aid){try{const {data,error}=await SB.rpc("member_view",{p_aid:String(aid)});return error?null:data}catch(e){return null}},
+  async fileUrl(p){const {data,error}=await SB.storage.from("intake").createSignedUrl(p,600);if(error)throw E(error);return data&&data.signedUrl},
   async leads(){const {data,error}=await SB.from("docs").select("path,owner,data").like("parent","t/%/leads").order("updated_at",{ascending:false}).limit(300);if(error)throw E(error);return (data||[]).map(r=>({id:r.path,owner:r.owner,data:r.data}))}};
 window.claude={use:n=>ready.then(()=>n==="db"?db:n==="user"?user:null)};
 /* push reminders */
@@ -1935,12 +1936,12 @@ function briefHtml(d){const b=d.brief||{},J=a=>(a||[]).filter(Boolean).join(" ·
   ${R("אימונים",[b.days?b.days+" בשבוע":"",J(b.times)].filter(Boolean).join(" · "))}${R("איפה",J(b.where)+(b.equip&&b.equip.length?" ("+J(b.equip)+")":""))}${R("אוהב",J(b.likes))}${R("פחות",J(b.dislikes))}
   ${R("קשה באוכל",J(b.food))}${R("לא אוכל",[J(b.diet),b.dietNote].filter(Boolean).join(" · "))}${R("שינה",b.sleep)}${R("סטרס",b.stress?b.stress+"/10":"")}${R("עבודה",b.work)}
   ${R("ליווי",b.mode)}${R("פגישה",b.meet)}${R("גיל / עיר",[b.age,b.city].filter(Boolean).join(" · "))}${R("הגיע דרך",b.src)}</details>`}
-function rowsHtml(d){return `<details class="bf"><summary>פתח פרטים</summary>${(d.rows||[]).map(r=>`<div class="bfr"><span>${esc(String(r[0]))}</span><b>${esc(String(r[1]))}</b></div>`).join("")}</details>`}
+function rowsHtml(d){return `<details class="bf"><summary>${d.warn?ICW:""}פתח פרטים</summary>${(d.rows||[]).map(r=>`<div class="bfr"><span>${esc(String(r[0]))}</span><b>${esc(String(r[1]))}</b></div>`).join("")}${(d.files||[]).length?`<div class="bfr"><span>מסמכים</span><b>${d.files.map((f,i)=>`<button type="button" class="chipb" data-lf="${esc(f.path)}">${esc(f.type==="application/pdf"?"PDF":"תמונה")} ${i+1}</button>`).join(" ")}</b></div>`:""}</details>`}
 function leadsCard(){if(!isOwner||preview)return "";if(LEADS===null||Date.now()-leadsAt>120000){if(Date.now()-leadsAt>5000)loadLeads();if(LEADS===null)return ""}
   const open=LEADS.filter(l=>(l.data||{}).st!=="done");
   return `<div class="sh"><h2>מתעניינים</h2><a href="https://docs.google.com/spreadsheets/d/1smCylj0YcZsnb-n_m1e6iyK_of3wiaypNdJe2OBSD74/edit" target="_blank" rel="noopener" style="color:var(--hot);font-weight:700;text-decoration:none">${open.length?open.length+" חדשים · ":""}כל המתעניינים ↗</a></div><div class="flags">${open.length?"":`<div class="flag" style="--c:var(--ok)">אין מתעניינים חדשים כרגע</div>`}${open.map(l=>{const d=l.data||{};
     return `<div class="flag" style="--c:var(--hot)"><div style="flex:1"><b>${esc(d.name||d.email||"מתאמן")}</b> <span class="hint">${esc(d.label||"")}</span><div class="hint">${esc(d.at?fmt(d.at.slice(0,10)):"")}${d.email?" · "+esc(d.email):""}${d.phone?" · "+esc(d.phone):""}</div>${d.brief?briefHtml(d):Array.isArray(d.rows)&&d.rows.length?rowsHtml(d):""}</div><button type="button" class="chipb" data-lead="${esc(l.id)}">טופל</button></div>`}).join("")}</div>`}
-$("v-coach").addEventListener("click",async ev=>{const b=ev.target.closest("[data-lead]");if(!b)return;const l=(LEADS||[]).find(x=>x.id===b.dataset.lead);if(!l)return;
+$("v-coach").addEventListener("click",async ev=>{const lf=ev.target.closest("[data-lf]");if(lf){lf.disabled=true;try{const u=await pgMember.fileUrl(lf.dataset.lf);if(u)window.open(u,"_blank","noopener");else toast("הקובץ לא נפתח")}catch(e){toast("הקובץ לא נפתח")}lf.disabled=false;return}const b=ev.target.closest("[data-lead]");if(!b)return;const l=(LEADS||[]).find(x=>x.id===b.dataset.lead);if(!l)return;
   b.disabled=true;try{await db.doc(l.id).update({st:"done",done:TODAY});l.data={...l.data,st:"done"};render()}catch(e){b.disabled=false;toast("לא נשמר")}});
 
 /* ===== active Arbox clients: who is in the app (owner) ===== */
@@ -3670,7 +3671,7 @@ function brief2(b,head){if(!wkLoaded&&!window._b2w&&db){window._b2w=1;db.collect
         <textarea rows="2" data-f="note" placeholder="מה קרה">${V("note")}</textarea>
         <small class="b2-st">${c&&c.at?"נשמר ✓"+(c.by?" · "+esc(c.by):""):""}</small></div>`};
     return `<div class="b2-pp"><div class="b2-pn"><b>${esc(x.p.name||"")}</b>${x.cond?`<span class="b2-cond">${esc(x.cond)}</span>`:""}${n?"":`<button type="button" class="b2-rep" data-b2o="${esc(ok)}">משהו לא כשורה</button>`}</div>
-      ${x.m.length?`<ul class="b2-mods">${x.m.map(z=>{const i=z.indexOf(": ");return i>0?`<li><b>${esc(z.slice(0,i))}</b><span>${esc(z.slice(i+2))}</span></li>`:`<li><span>${esc(z)}</span></li>`}).join("")}</ul>`:""}${x.ld.map(z=>`<div class="b2-prev">${ICW}${esc(ldTxt(z))}</div>`).join("")}${prevTxt(x.prev)}${b2St(x)}
+      ${x.m.length?`<ul class="b2-mods">${x.m.map(z=>{const i=z.indexOf(": ");return i>0?`<li><b>${esc(z.slice(0,i))}</b><span>${esc(z.slice(i+2))}</span></li>`:`<li><span>${esc(z)}</span></li>`}).join("")}</ul>`:""}${x.p.intake&&x.p.intake.t?`<div class="b2-prev">${x.p.intake.warn?ICW:""}${esc("מהבריף שמילא: "+x.p.intake.t)}</div>`:""}${x.ld.map(z=>`<div class="b2-prev">${ICW}${esc(ldTxt(z))}</div>`).join("")}${prevTxt(x.prev)}${b2St(x)}
       ${wkForm(x)}${Array.from({length:n},(_,i)=>form(x.ents[i],i)).join("")}${n?`<button type="button" class="b2-rep b2-more" data-b2o="${esc(ok)}">+ עוד הערה</button>`:""}</div>`}):`<div class="b2-nk">${!stLoaded?"טוען…":"אין רשימת מתאמנים לשיעור הזה"}</div>`}</div>
   <section class="bf-clock"><div class="bf-crow"><span class="bf-t" id="bfT">${mmss(bfT).padStart(5,"0")}</span><div class="bf-now"><small>עכשיו</small><b id="bfNow"></b></div>
     <button type="button" class="bf-cb play" data-bclk>${bfRun?"❚❚":"▶"}</button><button type="button" class="bf-cb" data-brst>↺</button></div>

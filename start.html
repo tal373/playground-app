@@ -40,7 +40,7 @@ header img{height:34px;width:auto;display:block}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);font-weight:700}
 .chips.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.chips.days .chip{padding:0}
 .opts{display:grid;gap:8px;margin-top:12px}
-.opts .chip{border-radius:16px;min-height:58px;padding:10px 16px;text-align:right;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.opts .chip{border-radius:16px;min-height:58px;padding:10px 16px;text-align:start;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .opts .chip b{font-size:16px;font-weight:700}
 .opts .chip small{font-size:13.5px;color:var(--muted);font-weight:400}
 .opts .chip[aria-pressed="true"] small{color:#DCE6FF}
@@ -70,13 +70,30 @@ input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;bord
 .pl b{display:block;font-size:16.5px;font-weight:800;line-height:1.4}
 .pl span{display:block;font-size:14.5px;color:var(--soft);line-height:1.6;margin-top:2px}
 .pl.w{border-color:#6B5320}.pl.w i{background:#3A2E12;color:var(--warn)}
+
+.lang{padding:34px 0 0}
+.lang h1{font-family:'Karantina','Heebo',sans-serif;font-weight:700;font-size:clamp(46px,12vw,68px);line-height:.95}
+[dir=ltr] .chip{text-align:left}
+.lang h1{text-align:center}
+.lang h1 span{display:block}
+[dir=ltr] .disp{font-size:clamp(34px,10.5vw,54px);line-height:1.02;overflow-wrap:break-word}
+.lang h1 span+span{color:var(--soft);font-family:inherit;font-size:.62em;line-height:1.25;font-weight:800}
+.lang p{font-size:16px;color:var(--soft);margin-top:10px;line-height:1.6}
+.lang div{display:grid;gap:10px;margin-top:26px}
+.lang button{appearance:none;font:inherit;font-size:19px;font-weight:800;color:#fff;background:var(--card);border:1.5px solid #34507F;border-radius:18px;min-height:66px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.lang button small{font-size:13px;font-weight:500;color:var(--muted)}
+.lang button:hover{border-color:var(--sky)}
+[hidden]{display:none!important}
+[dir=ltr] #phone{text-align:left!important}
+[dir=ltr] .fl-i span{text-align:left}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><img src="pg-logo.png" alt="Playground"><span class="step-n" id="sn"></span></header>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-<form id="f" novalidate>
+<section class="lang" id="lang"></section>
+<form id="f" novalidate hidden>
 <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <section class="step on">
@@ -137,12 +154,13 @@ input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;bord
 <div class="err" id="err" role="alert"></div>
 </form>
 </div>
-<nav class="nav" id="nav"><div><button type="button" class="btn btn-o" id="back">חזרה</button><button type="button" class="btn btn-p" id="next">מתחילים</button></div></nav>
+<nav class="nav" id="nav" hidden><div><button type="button" class="btn btn-o" id="back">חזרה</button><button type="button" class="btn btn-p" id="next">מתחילים</button></div></nav>
 
+<script src="intake-i18n.js"></script>
 <script>
 const API="https://rrqngqxrcvhaeeudrhjz.supabase.co/functions/v1/start-submit";
 const A={};
-document.querySelectorAll(".chips[data-o]").forEach(g=>{g.innerHTML=g.dataset.o.split("|").map(o=>`<button type="button" class="chip">${o}</button>`).join("")});
+document.querySelectorAll(".chips[data-o]").forEach(g=>{g.innerHTML=g.dataset.o.split("|").map(o=>`<button type="button" class="chip" data-v="${o}">${o}</button>`).join("")});
 document.querySelectorAll(".chips,.opts").forEach(g=>{g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));
   const V=b=>b.dataset.v||b.textContent.trim();
   g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=g.dataset.k,one=g.dataset.one,none=g.dataset.none,v=V(b);
@@ -158,34 +176,34 @@ function err(t){document.getElementById("err").textContent=t||""}
 const S=[...document.querySelectorAll(".step")],LAST=3;let cur=0;
 const phoneOk=p=>{const d=p.replace(/\D/g,"");return d.length>=9&&d.length<=13};
 function check(s){
-  if(s===1){if(!(A.interest||[]).length)return "מסמנים לפחות דבר אחד שמעניין";if(!A.goal)return "מסמנים מטרה אחת"}
-  if(s===2){if(!A.pain)return "מסמנים אם יש כאב או פציעה";if(A.pain==="כן"&&!(A.areas||[]).length)return "מסמנים איפה"}
-  if(s===3){if(!val("name"))return "חסר שם";if(!phoneOk(val("phone")))return "חסר טלפון תקין";if(!A.via)return "מסמנים וואטסאפ או שיחה"}
+  if(s===1){if(!(A.interest||[]).length)return t("מסמנים לפחות דבר אחד שמעניין");if(!A.goal)return t("מסמנים מטרה אחת")}
+  if(s===2){if(!A.pain)return t("מסמנים אם יש כאב או פציעה");if(A.pain==="כן"&&!(A.areas||[]).length)return t("מסמנים איפה")}
+  if(s===3){if(!val("name"))return t("חסר שם");if(!phoneOk(val("phone")))return t("חסר טלפון תקין");if(!A.via)return t("מסמנים וואטסאפ או שיחה")}
   return ""}
 function show(i){cur=i;S.forEach((x,j)=>x.classList.toggle("on",j===i));
-  document.getElementById("bar").style.width=(Math.min(i,LAST)/LAST*100)+"%";document.getElementById("sn").textContent=i>0&&i<=LAST?`שלב ${i} מתוך ${LAST}`:"";
-  const nx=document.getElementById("next"),bk=document.getElementById("back");nx.textContent=i===0?"מתחילים":i===LAST?"שליחה":"המשך";bk.style.display=i===0?"none":"";
+  document.getElementById("bar").style.width=(Math.min(i,LAST)/LAST*100)+"%";document.getElementById("sn").textContent=i>0&&i<=LAST?t("שלב {i} מתוך {n}").replace("{i}",i).replace("{n}",LAST):"";
+  const nx=document.getElementById("next"),bk=document.getElementById("back");nx.textContent=t(i===0?"מתחילים":i===LAST?"שליחה":"המשך");bk.style.display=i===0?"none":"";
   document.getElementById("nav").style.display=i>LAST?"none":"";err("");window.scrollTo({top:0,behavior:"smooth"})}
 function plan(a){const I=a.interest||[],has=x=>I.includes(x),out=[];
-  if(a.pain==="כן")out.push(["w","קודם מבינים את הכאב",`לפני שמשבצים, שיחה קצרה על ${(a.areas||[]).join(", ")}. ככה מתחילים נכון ולא מחמירים.`]);
-  if(has("אימוני קבוצה"))out.push(["","אימון ניסיון בקבוצה","קבוצה קטנה, עד 6 מתאמנים. נתאם שעה מתוך מה שסימנת."]);
-  if(has("אימון אישי")||has("אימון זוגי"))out.push(["",has("אימון זוגי")&&!has("אימון אישי")?"אימון היכרות זוגי":"אימון היכרות אישי","נכיר, נבדוק איפה הגוף נמצא, ונבנה מזה את ההמשך."]);
-  if(has("ליווי אישי")||has("תזונה"))out.push(["","שיחת התאמה לליווי",has("ליווי אישי")&&has("תזונה")?"אימון ותזונה יחד. אחרי השיחה ממלאים בריף מלא ומקבלים תכנית.":has("תזונה")?"אחרי השיחה ממלאים בריף תזונה מלא ומקבלים תפריט אישי.":"אחרי השיחה ממלאים בריף מלא ומקבלים תכנית אישית."]);
-  if(has("טיפול ספורט")&&a.pain!=="כן")out.push(["","טיפול ספורט","נתאם מועד לטיפול בסטודיו."]);
-  if(!out.length||has("עוד לא בטוח"))out.push(["","בוחרים יחד","נשמע מה המטרה ונציע את המסלול שהכי מתאים."]);
+  if(a.pain==="כן")out.push(["w",t("קודם מבינים את הכאב"),t("לפני שמשבצים, שיחה קצרה על {areas}. ככה מתחילים נכון ולא מחמירים.").replace("{areas}",(a.areas||[]).map(t).join(", "))]);
+  if(has("אימוני קבוצה"))out.push(["",t("אימון ניסיון בקבוצה"),t("קבוצה קטנה, עד 6 מתאמנים. נתאם שעה מתוך מה שסימנת.")]);
+  if(has("אימון אישי")||has("אימון זוגי"))out.push(["",t(has("אימון זוגי")&&!has("אימון אישי")?"אימון היכרות זוגי":"אימון היכרות אישי"),t("נכיר, נבדוק איפה הגוף נמצא, ונבנה מזה את ההמשך.")]);
+  if(has("ליווי אישי")||has("תזונה"))out.push(["",t("שיחת התאמה לליווי"),t(has("ליווי אישי")&&has("תזונה")?"אימון ותזונה יחד. אחרי השיחה ממלאים בריף מלא ומקבלים תכנית.":has("תזונה")?"אחרי השיחה ממלאים בריף תזונה מלא ומקבלים תפריט אישי.":"אחרי השיחה ממלאים בריף מלא ומקבלים תכנית אישית.")]);
+  if(has("טיפול ספורט")&&a.pain!=="כן")out.push(["",t("טיפול ספורט"),t("נתאם מועד לטיפול בסטודיו.")]);
+  if(!out.length||has("עוד לא בטוח"))out.push(["",t("בוחרים יחד"),t("נשמע מה המטרה ונציע את המסלול שהכי מתאים.")]);
   return out.map((p,i)=>`<div class="pl${p[0]?" w":""}"><i>${i+1}</i><div><b>${p[1]}</b><span>${p[2]}</span></div></div>`).join("")}
 document.getElementById("back").onclick=()=>show(Math.max(0,cur-1));
 document.getElementById("next").onclick=async()=>{const e=check(cur);if(e){err(e);return}if(cur<LAST){show(cur+1);return}
-  const nx=document.getElementById("next");nx.disabled=true;nx.textContent="שולח…";
-  const a={...A,hp:val("hp"),name:val("name"),phone:val("phone"),painNote:A.pain==="כן"?val("painNote"):"",ref:new URLSearchParams(location.search).get("s")||""};
+  const nx=document.getElementById("next");nx.disabled=true;nx.textContent=t("שולח…");
+  const a={...A,hp:val("hp"),name:val("name"),phone:val("phone"),painNote:A.pain==="כן"?val("painNote"):"",ref:[new URLSearchParams(location.search).get("s")||"",LANG==="he"?"":"שפה: "+LANGN[LANG]].filter(Boolean).join(" · ").slice(0,40)};
   try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
     document.getElementById("thx").textContent=a.name.split(" ")[0];
-    const w=(a.when||[]).map(x=>x.split(" · ")[0]);
-    document.getElementById("back-line").textContent=`נחזור אליך ${a.via==="וואטסאפ"?"בוואטסאפ":"בשיחת טלפון"}${w.length?" ב"+w.join(" או ב"):""}. זה הכיוון שנראה לנו מתאים לפי מה שסימנת:`;
+    const w=(a.when||[]).map(x=>t("ב"+x.split(" · ")[0]));
+    document.getElementById("back-line").textContent=t("נחזור אליך {via}{when}. זה הכיוון שנראה לנו מתאים לפי מה שסימנת:").replace("{via}",t(a.via==="וואטסאפ"?"בוואטסאפ":"בשיחת טלפון")).replace("{when}",w.length?" "+w.join(t(" או ")):"");
     document.getElementById("plan").innerHTML=plan(a);show(LAST+1)}
-  catch(_){nx.disabled=false;nx.textContent="שליחה";err("לא נשלח. בודקים חיבור ומנסים שוב")}};
+  catch(_){nx.disabled=false;nx.textContent=t("שליחה");err(t("לא נשלח. בודקים חיבור ומנסים שוב"))}};
 f.addEventListener("submit",e=>e.preventDefault());
-show(0);
+startLang(()=>show(0));
 </script>
 </body>
 </html>
