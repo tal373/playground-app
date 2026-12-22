@@ -2773,7 +2773,7 @@ const mzSec=(h,lines)=>`<details class="mzs"><summary><b>${esc(h)}</b><i class="
 function mzOpt(it){if(!it)return "";const n=it[2]&&it[2].k>0&&!isM(it)?it[2]:null,sub=it[1]||"";
   return `<details class="mzo"><summary><span class="mzn"><b>${esc(it[0])}</b>${sub?`<small>${esc(sub)}</small>`:""}</span>${n?`<span class="mzk"><b>${ri(n.k)}</b><small>${OXL("קק״ל","kcal")}</small></span>`:""}</summary>
     <div class="mzb">${sub?`<p>${esc(sub)}</p>`:""}
-    ${n?`<div class="mzm"><span><b>${ri(n.p)}</b>${OXL("חלבון","protein")}</span><span><b>${ri(n.c)}</b>${OXL("פחמימה","carbs")}</span><span><b>${ri(n.f)}</b>${OXL("שומן","fat")}</span></div>`:""}</div></details>`}
+    ${n?`<div class="mzm"><span><b>${ri(n.p)}</b>${OXL("חלבון","protein")}</span><span><b>${ri(n.c)}</b>${OXL("פחמימה","carbs")}</span><span><b>${ri(n.f)}</b>${OXL("שומן","fat")}</span></div>`:""}${ordBtns(it)}</div></details>`}
 function mzMeal(m,mi){const its=(m.groups||[]).flatMap(g=>g.items||[]),ks=its.filter(it=>it[2]&&it[2].k>0&&!isM(it)).map(it=>Math.round(it[2].k)),lo=Math.min(...ks),hi=Math.max(...ks),cnt=its.length;
   const rng=ks.length?(lo===hi?`${lo}`:`${lo}–${hi}`):"";
   return `<details class="mzm0"${mi===0?" open":""}><summary><span class="mzt"><b>${esc(m.t)}</b><small>${m.k?esc(m.k)+" · ":""}${OXL(cnt+" אפשרויות",cnt+" options")}</small></span><i class="mzc"></i></summary>
