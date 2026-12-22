@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Playground x Wolt
 // @namespace    https://tal373.github.io/playground-app/
-// @version      0.1.0
+// @version      0.1.1
 // @description  Ticks the extras Playground picked for a dish. Never adds to the basket, never orders.
 // @match        https://wolt.com/*
 // @run-at       document-idle
+// @inject-into  content
 // @grant        none
 // ==/UserScript==
 (function () {
