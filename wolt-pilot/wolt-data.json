@@ -1,0 +1,907 @@
+{
+ "v": "22 Dec 2026",
+ "F": {
+  "chk": [
+   "Grilled chicken breast",
+   165,
+   31,
+   0,
+   3.6
+  ],
+  "salc": [
+   "Baked salmon",
+   206,
+   22.1,
+   0,
+   12.4
+  ],
+  "salr": [
+   "Raw salmon",
+   208,
+   20.4,
+   0,
+   13.4
+  ],
+  "tuna": [
+   "Raw tuna",
+   109,
+   24.4,
+   0,
+   0.5
+  ],
+  "rice": [
+   "White rice",
+   130,
+   2.7,
+   28.2,
+   0.3
+  ],
+  "srice": [
+   "Sushi rice",
+   150,
+   2.7,
+   33,
+   0.3
+  ],
+  "quin": [
+   "Quinoa",
+   120,
+   4.4,
+   21.3,
+   1.9
+  ],
+  "majd": [
+   "Rice with lentils",
+   170,
+   5,
+   27,
+   4.5
+  ],
+  "lent": [
+   "Black lentils with onion",
+   140,
+   8,
+   21,
+   3
+  ],
+  "veg": [
+   "Roasted vegetables",
+   75,
+   1.5,
+   8,
+   4
+  ],
+  "rawv": [
+   "Raw vegetables",
+   25,
+   1,
+   5,
+   0.2
+  ],
+  "sal": [
+   "Chopped salad",
+   60,
+   1,
+   5,
+   4
+  ],
+  "avo": [
+   "Avocado",
+   160,
+   2,
+   8.5,
+   14.7
+  ],
+  "edam": [
+   "Edamame",
+   122,
+   11.9,
+   8.9,
+   5.2
+  ],
+  "cran": [
+   "Dried cranberries",
+   308,
+   0.2,
+   82,
+   1.1
+  ],
+  "alm": [
+   "Almonds",
+   579,
+   21,
+   22,
+   50
+  ],
+  "frk": [
+   "Freekeh",
+   130,
+   5,
+   25,
+   0.6
+  ],
+  "sesn": [
+   "Sesame and nori",
+   570,
+   18,
+   23,
+   48
+  ],
+  "soy": [
+   "Soy based sauce",
+   100,
+   2,
+   18,
+   2
+  ],
+  "thn": [
+   "Tahini sauce",
+   230,
+   7,
+   8,
+   20
+  ],
+  "oil": [
+   "Olive oil lemon dressing",
+   450,
+   0,
+   2,
+   50
+  ]
+ },
+ "D": {
+  "planty-chicken": {
+   "n": "Planty",
+   "dish": "Chicken breast plate",
+   "u": "https://wolt.com/en/isr/tel-aviv/restaurant/planty/itemid-c5874e8e3641381558ad0516",
+   "h": {
+    "0": [
+     "11:00",
+     "16:00"
+    ],
+    "1": [
+     "11:00",
+     "16:00"
+    ],
+    "2": [
+     "11:00",
+     "16:00"
+    ],
+    "3": [
+     "11:00",
+     "16:00"
+    ],
+    "4": [
+     "11:00",
+     "16:00"
+    ]
+   },
+   "meals": [
+    "l"
+   ],
+   "v": {
+    "r": {
+     "s": [
+      [
+       "Base",
+       "Red quinoa",
+       1,
+       4
+      ],
+      [
+       "Base",
+       "White jasmine rice",
+       3,
+       4
+      ],
+      [
+       "Side",
+       "Seasonal antipasti",
+       1,
+       5
+      ],
+      [
+       "Sauce",
+       "Shanghai soy",
+       6,
+       8
+      ],
+      [
+       "Paid protein",
+       "Chicken breast +₪22",
+       1,
+       3
+      ]
+     ],
+     "c": [
+      [
+       "chk",
+       250
+      ],
+      [
+       "rice",
+       100
+      ],
+      [
+       "quin",
+       100
+      ],
+      [
+       "veg",
+       100
+      ],
+      [
+       "soy",
+       40
+      ]
+     ],
+     "p": 100
+    },
+    "t": {
+     "s": [
+      [
+       "Base",
+       "Red quinoa",
+       1,
+       4
+      ],
+      [
+       "Base",
+       "White jasmine rice",
+       3,
+       4
+      ],
+      [
+       "Side",
+       "Seasonal antipasti",
+       1,
+       5
+      ],
+      [
+       "Sauce",
+       "Shanghai soy",
+       6,
+       8
+      ],
+      [
+       "Paid extras",
+       "White jasmine rice +₪8",
+       9,
+       9
+      ],
+      [
+       "Paid protein",
+       "Chicken breast +₪22",
+       1,
+       3
+      ]
+     ],
+     "c": [
+      [
+       "chk",
+       250
+      ],
+      [
+       "rice",
+       200
+      ],
+      [
+       "quin",
+       100
+      ],
+      [
+       "veg",
+       100
+      ],
+      [
+       "soy",
+       40
+      ]
+     ],
+     "p": 108
+    }
+   }
+  },
+  "planty-salmon": {
+   "n": "Planty",
+   "dish": "Roasted salmon plate",
+   "u": "https://wolt.com/en/isr/tel-aviv/restaurant/planty/itemid-2841d1a856a967ec713791df",
+   "h": {
+    "0": [
+     "11:00",
+     "16:00"
+    ],
+    "1": [
+     "11:00",
+     "16:00"
+    ],
+    "2": [
+     "11:00",
+     "16:00"
+    ],
+    "3": [
+     "11:00",
+     "16:00"
+    ],
+    "4": [
+     "11:00",
+     "16:00"
+    ]
+   },
+   "meals": [
+    "l"
+   ],
+   "v": {
+    "r": {
+     "s": [
+      [
+       "Base",
+       "Red quinoa",
+       1,
+       4
+      ],
+      [
+       "Base",
+       "White jasmine rice",
+       3,
+       4
+      ],
+      [
+       "Side",
+       "Seasonal antipasti",
+       1,
+       5
+      ],
+      [
+       "Side",
+       "Black lentils and onion",
+       2,
+       5
+      ],
+      [
+       "Sauce",
+       "Shanghai soy",
+       6,
+       8
+      ]
+     ],
+     "c": [
+      [
+       "salc",
+       150
+      ],
+      [
+       "rice",
+       100
+      ],
+      [
+       "quin",
+       100
+      ],
+      [
+       "veg",
+       100
+      ],
+      [
+       "lent",
+       100
+      ],
+      [
+       "soy",
+       40
+      ]
+     ],
+     "p": 88
+    },
+    "t": {
+     "s": [
+      [
+       "Base",
+       "Red quinoa",
+       1,
+       4
+      ],
+      [
+       "Base",
+       "White jasmine rice",
+       3,
+       4
+      ],
+      [
+       "Side",
+       "Seasonal antipasti",
+       1,
+       5
+      ],
+      [
+       "Side",
+       "Black lentils and onion",
+       2,
+       5
+      ],
+      [
+       "Sauce",
+       "Shanghai soy",
+       6,
+       8
+      ],
+      [
+       "Paid extras",
+       "White jasmine rice +₪8",
+       9,
+       9
+      ]
+     ],
+     "c": [
+      [
+       "salc",
+       150
+      ],
+      [
+       "rice",
+       200
+      ],
+      [
+       "quin",
+       100
+      ],
+      [
+       "veg",
+       100
+      ],
+      [
+       "lent",
+       100
+      ],
+      [
+       "soy",
+       40
+      ]
+     ],
+     "p": 96
+    }
+   }
+  },
+  "chuma-chicken": {
+   "n": "Chuma",
+   "dish": "Grilled chicken breast meal",
+   "u": "https://wolt.com/en/isr/tel-aviv/restaurant/chuma/itemid-2849d8c16e6561e7c21078b6",
+   "h": {
+    "0": [
+     "10:00",
+     "21:00"
+    ],
+    "1": [
+     "10:00",
+     "21:00"
+    ],
+    "2": [
+     "10:00",
+     "21:00"
+    ],
+    "3": [
+     "10:00",
+     "21:00"
+    ],
+    "4": [
+     "10:00",
+     "21:00"
+    ],
+    "5": [
+     "08:15",
+     "16:00"
+    ]
+   },
+   "meals": [
+    "l",
+    "d"
+   ],
+   "v": {
+    "r": {
+     "s": [
+      [
+       "2 hot sides",
+       "White rice",
+       1,
+       10
+      ],
+      [
+       "2 hot sides",
+       "Roasted vegetables",
+       4,
+       10
+      ],
+      [
+       "Sauces on the side",
+       "Tahini",
+       1,
+       2
+      ]
+     ],
+     "c": [
+      [
+       "chk",
+       200
+      ],
+      [
+       "rice",
+       150
+      ],
+      [
+       "veg",
+       150
+      ],
+      [
+       "sal",
+       120
+      ],
+      [
+       "thn",
+       40
+      ]
+     ],
+     "p": 72
+    },
+    "t": {
+     "s": [
+      [
+       "2 hot sides",
+       "White rice",
+       1,
+       10
+      ],
+      [
+       "2 hot sides",
+       "Majadra rice (rice with lentils)",
+       2,
+       10
+      ],
+      [
+       "Sauces on the side",
+       "Tahini",
+       1,
+       2
+      ]
+     ],
+     "c": [
+      [
+       "chk",
+       200
+      ],
+      [
+       "rice",
+       150
+      ],
+      [
+       "sal",
+       120
+      ],
+      [
+       "thn",
+       40
+      ],
+      [
+       "majd",
+       150
+      ]
+     ],
+     "p": 72
+    }
+   }
+  },
+  "origami-poke": {
+   "n": "Origami Sushi",
+   "dish": "Build your own poke",
+   "u": "https://wolt.com/en/isr/tel-aviv/restaurant/origami-sushi-tel-aviv/itemid-c069ff11a7878fc229ad9063",
+   "h": {
+    "0": [
+     "11:00",
+     "23:00"
+    ],
+    "1": [
+     "11:00",
+     "23:00"
+    ],
+    "2": [
+     "11:00",
+     "23:00"
+    ],
+    "3": [
+     "11:00",
+     "23:00"
+    ],
+    "4": [
+     "11:00",
+     "23:00"
+    ],
+    "5": [
+     "12:00",
+     "23:00"
+    ],
+    "6": [
+     "12:00",
+     "23:00"
+    ]
+   },
+   "meals": [
+    "l",
+    "d"
+   ],
+   "v": {
+    "r": {
+     "s": [
+      [
+       "Vegetables",
+       "Avocado",
+       1,
+       8
+      ],
+      [
+       "Vegetables",
+       "Cucumber",
+       2,
+       8
+      ],
+      [
+       "Vegetables",
+       "Carrot",
+       4,
+       8
+      ],
+      [
+       "Paid extras",
+       "Raw salmon +₪20",
+       5,
+       9
+      ],
+      [
+       "Paid extras",
+       "Tuna +₪25",
+       7,
+       9
+      ]
+     ],
+     "c": [
+      [
+       "srice",
+       250
+      ],
+      [
+       "sesn",
+       5
+      ],
+      [
+       "avo",
+       50
+      ],
+      [
+       "rawv",
+       80
+      ],
+      [
+       "soy",
+       30
+      ],
+      [
+       "salr",
+       80
+      ],
+      [
+       "tuna",
+       80
+      ]
+     ],
+     "p": 95
+    },
+    "t": {
+     "s": [
+      [
+       "Vegetables",
+       "Avocado",
+       1,
+       8
+      ],
+      [
+       "Vegetables",
+       "Cucumber",
+       2,
+       8
+      ],
+      [
+       "Vegetables",
+       "Carrot",
+       4,
+       8
+      ],
+      [
+       "Paid extras",
+       "Chicken +₪18",
+       4,
+       9
+      ],
+      [
+       "Paid extras",
+       "Raw salmon +₪20",
+       5,
+       9
+      ],
+      [
+       "Paid extras",
+       "Tuna +₪25",
+       7,
+       9
+      ]
+     ],
+     "c": [
+      [
+       "srice",
+       250
+      ],
+      [
+       "sesn",
+       5
+      ],
+      [
+       "avo",
+       50
+      ],
+      [
+       "rawv",
+       80
+      ],
+      [
+       "soy",
+       30
+      ],
+      [
+       "salr",
+       80
+      ],
+      [
+       "tuna",
+       80
+      ],
+      [
+       "chk",
+       80
+      ]
+     ],
+     "p": 113
+    }
+   }
+  },
+  "joseph-salmon": {
+   "n": "Joseph 'N' Sons",
+   "dish": "Joseph salmon bowl",
+   "u": "https://wolt.com/en/isr/tel-aviv/restaurant/joseph-n-sons/itemid-d503f50b4bc881921afc46df",
+   "h": {
+    "0": [
+     "11:30",
+     "22:00"
+    ],
+    "1": [
+     "11:30",
+     "22:00"
+    ],
+    "2": [
+     "11:30",
+     "22:00"
+    ],
+    "3": [
+     "11:30",
+     "22:00"
+    ],
+    "4": [
+     "11:30",
+     "22:00"
+    ],
+    "5": [
+     "11:30",
+     "21:30"
+    ],
+    "6": [
+     "12:00",
+     "22:00"
+    ]
+   },
+   "meals": [
+    "l",
+    "d"
+   ],
+   "v": {
+    "r": {
+     "s": [
+      [
+       "Changes",
+       "No almonds",
+       1,
+       4
+      ],
+      [
+       "Sauce",
+       "Spiced Asian sauce",
+       5,
+       7
+      ]
+     ],
+     "c": [
+      [
+       "salc",
+       170
+      ],
+      [
+       "rice",
+       200
+      ],
+      [
+       "lent",
+       40
+      ],
+      [
+       "edam",
+       40
+      ],
+      [
+       "cran",
+       10
+      ],
+      [
+       "frk",
+       40
+      ],
+      [
+       "soy",
+       60
+      ]
+     ],
+     "p": 76
+    },
+    "t": {
+     "s": [
+      [
+       "Sauce",
+       "Spiced Asian sauce",
+       5,
+       7
+      ]
+     ],
+     "c": [
+      [
+       "salc",
+       170
+      ],
+      [
+       "rice",
+       200
+      ],
+      [
+       "lent",
+       40
+      ],
+      [
+       "edam",
+       40
+      ],
+      [
+       "cran",
+       10
+      ],
+      [
+       "frk",
+       40
+      ],
+      [
+       "soy",
+       60
+      ],
+      [
+       "alm",
+       10
+      ]
+     ],
+     "p": 76
+    }
+   }
+  }
+ }
+}
