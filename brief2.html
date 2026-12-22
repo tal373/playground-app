@@ -247,7 +247,7 @@ function syncZones(){const zs=A.zones||[];document.querySelectorAll(".spot").for
   const box=$("zcards"),have=[...box.children].map(c=>c.dataset.z);
   [...box.children].forEach(c=>{if(!zs.includes(c.dataset.z))c.remove()});
   zs.forEach(n=>{if(!have.includes(n))box.insertAdjacentHTML("beforeend",zoneCard(n))})}
-function toggleZone(n){const zs=A.zones||(A.zones=[]),i=zs.indexOf(n);if(i>=0){zs.splice(i,1);delete A.z[n]}else{if(zs.length>=8){err(t("אפשר לסמן עד 8 אזורים"));return}zs.push(n);A.z[n]=A.z[n]||{}}err("");syncZones()}
+function toggleZone(n){const zs=A.zones||(A.zones=[]),i=zs.indexOf(n);if(i>=0){zs.splice(i,1);delete A.z[n]}else{if(zs.length>=8){err(t("אפשר לסמן עד 8 אזורים"));return}zs.push(n);A.z[n]=A.z[n]||{};if(A.pain!=="כן"){A.pain="כן";document.querySelectorAll('.chips[data-k="pain"] .chip').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="כן"?"true":"false"))}}err("");syncZones()}
 document.querySelectorAll(".maps svg").forEach(sv=>{sv.addEventListener("click",e=>{const g=e.target.closest(".spot");if(g)toggleZone(g.dataset.zn)});
   sv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest(".spot");if(g){e.preventDefault();toggleZone(g.dataset.zn)}}})});
 /* ---- chips ---- */
@@ -261,7 +261,8 @@ $("f").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retu
     b.setAttribute("aria-pressed",on?"false":"true")}
   const sel=[...g.querySelectorAll('[aria-pressed="true"]')].map(x=>x.dataset.v);S[k]=one?(sel[0]??""):sel;err("");subs()});
 function subs(){const has=(k,no)=>(A[k]||[]).length>0&&!(A[k]||[]).includes(no);
-  $("painSub").classList.toggle("on",A.pain==="כן");if(A.pain==="כן")syncZones();
+  if(A.pain==="לא"&&(A.zones||[]).length){A.zones=[];A.z={}}
+  $("painSub").classList.toggle("on",A.pain!=="לא");syncZones();
   $("dxSub").classList.toggle("on",has("dx","לא"));
   $("histSub").classList.toggle("on",A.hist==="כן");
   $("safetySub").classList.toggle("on",has("safety","אף אחד מאלה"))}
