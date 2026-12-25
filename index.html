@@ -2147,7 +2147,7 @@ function renderToday(){setTimeout(sweepOther,1200);const day=getDay(sel),rq=reqM
   ${home||!hasDay?(msgs[0]?`<div class="msg"><span class="tl"><img src="pg-logo.png" alt=""></span><div><small>${msgs[0].auto?"הסיכום השבועי מטל":"טל ליפשטט · המאמן שלך"} · ${fmt(msgs[0].at)}</small><p>${esc(msgs[0].text)}</p></div></div>`:""):""}
   ${snapOn()&&home?snapCard(day):home&&sel===TODAY&&hasDay?nextStep(rq,mc,wo,wl):""}
   ${home?"":`<div class="strip">${strip}</div>`}
-  ${snapOn()&&!home?snapCard(day):""}
+  ${snapOk()&&!home?snapCard(day):""}
   <div class="sum"${home?' data-tsec="day" role="button" tabindex="0" aria-label="היום שלי"':""}><img class="wm" src="pg-logo.png" alt="">
     <div class="ring"><svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="44"/><circle class="br" cx="52" cy="52" r="44" style="stroke-dasharray:${RC};stroke-dashoffset:${RC*(1-pct)}"/></svg><div class="in"><b>${Math.round(pct*100)}%</b><small>היום</small></div></div>
     <div class="facts">${(home?facts.filter(f=>f[1]!=="קלוריות"&&f[1]!=="חלבון").slice(0,3):facts).map(f=>`<div class="fact"><i style="background:${f[0]}"></i>${esc(f[1])}<span>${esc(f[2])}</span></div>`).join("")}</div>
@@ -2559,7 +2559,7 @@ async function handlePhoto(f,mid){if(!f)return;toast("מעלה את הצילום
 
 /*SNAP-START*/
 /* Photo food log: photo -> read at once -> up to 3 tap questions right under it -> check -> daily bars and one line.
-   Every trainee with a menu gets it at the top of the menu tab; prof.snap also puts it on the home screen, prof.snap===false hides it. Every photo is saved as one line in the meal's food list, so a meal can hold several and all totals already count it. */
+   Every trainee with a menu gets it at the top of My day and of the menu tab; prof.snap also puts it on the home screen, prof.snap===false hides it. Every photo is saved as one line in the meal's food list, so a meal can hold several and all totals already count it. */
 const snapOk=()=>!!(prof&&prof.menu&&meals().length&&prof.snap!==false&&!(typeof isPaused==="function"&&isPaused())),snapOn=()=>snapOk()&&prof.snap===true;
 const SNI={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.7"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
 const sNum=v=>ri(v).toLocaleString("en-US");
