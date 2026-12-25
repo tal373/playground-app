@@ -2558,20 +2558,21 @@ async function handlePhoto(f,mid){if(!f)return;toast("מעלה את הצילום
 
 /*SNAP-START*/
 /* Photo food log: photo (+ optional words) -> at most 2 tap questions -> check -> daily bars and one line.
-   On when prof.snap is true. Every photo is saved as one line in the meal's food list, so a meal can hold several and all totals already count it. */
-const snapOn=()=>!!(prof&&prof.snap&&prof.menu&&meals().length);
+   Every trainee with a menu gets it at the top of the menu tab; prof.snap also puts it on the home screen, prof.snap===false hides it. Every photo is saved as one line in the meal's food list, so a meal can hold several and all totals already count it. */
+const snapOk=()=>!!(prof&&prof.menu&&meals().length&&prof.snap!==false&&!(typeof isPaused==="function"&&isPaused())),snapOn=()=>snapOk()&&prof.snap===true;
 const SNI={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.7"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',bk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
 const sNum=v=>ri(v).toLocaleString("en-US");
 /* targets: kcal and protein from the menu, carbs and fat from the menu's goal tiles */
-function snapT(){const M=prof.menu||{},n=v=>+String(v==null?"":v).replace(/[^\d.]/g,"")||0,g=re=>{const z=(M.goals||[]).find(a=>re.test(a[1]||""));return z?n(String(z[0]).split(/[–-]/).pop()):0};
-  return {k:n(M.kcal),p:n(M.protein),c:g(/carb|פחמימ/i),f:g(/^fat|שומן/i)}}
+function snapT(){const M=prof.menu||{},mid=v=>{const a=(String(v==null?"":v).replace(/,/g,"").match(/\d+(?:\.\d+)?/g)||[]).slice(0,2).map(Number);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0},
+    g=re=>{const z=(M.goals||[]).find(a=>re.test(a[1]||""));return z?mid(z[0]):0},w=re=>{const z=String(M.target||"").split("·").find(x=>re.test(x));return z?mid(z):0},t=re=>g(re)||w(re);
+  return {k:mid(M.kcal)||t(/kcal|קק״ל|קלורי/i),p:mid(M.protein)||t(/protein|חלבון/i),c:t(/carb|פחמימ/i),f:t(/\bfat|שומן/i)}}
 const SNM={k:["קלוריות","Calories","#ff9b86",""],p:["חלבון","Protein","#b7a8ff","g"],c:["פחמימה","Carbs","#8cc2ff","g"],f:["שומן","Fat","#7bd389","g"]};
 const sUnit=k=>k==="k"?"":OXL(" ג׳"," g");
 /* was = totals before this photo: the old part is drawn solid and the bar grows from it */
 function snapBars(t,T){return `<div class="tb">${["k","p","c","f"].filter(k=>T[k]>0).map(k=>{const [he,en,c]=SNM[k],w=Math.min(100,t[k]/T[k]*100);
   return `<div class="tb1${k==="k"?" tbk":""}" style="--c:${c}"><div><span>${OXL(he,en)}</span><b>${sNum(t[k])}<em> / ${sNum(T[k])}${sUnit(k)}</em></b></div><u role="progressbar" aria-label="${OXL(he,en)}" aria-valuemin="0" aria-valuemax="${T[k]}" aria-valuenow="${ri(t[k])}"><i data-w="${w.toFixed(1)}" style="width:${w.toFixed(1)}%"></i></u></div>`}).join("")}</div>`}
 const SNW={b:["הבוקר","breakfast"],l:["הצהריים","lunch"],s:["הביניים","your snack"],d:["הערב","dinner"]};
-const sMeal=m=>{const w=SNW[m.id];return w?OXL(w[0],w[1]):String(m.t||"").toLowerCase()};
+const sMeal=m=>{const w=SNW[m.id];return w?OXL(w[0],w[1]):EN_()?String(m.t||"").toLowerCase():""};
 /* the one line. Plain rules on the counted numbers, so it is instant and never makes things up */
 function snapLine(day,T,k=sel,h=new Date().getHours()){const t=dayTot(day),kr=T.k-t.k,pr=T.p-t.p,left=reqMeals().filter(m=>!mealDone(day,m)),nx=left[0],now=k===TODAY,K=sNum(Math.abs(kr)),P=sNum(Math.abs(pr));
   if(!(t.k>0))return now?OXL("עוד לא נרשם אוכל היום. תמונה אחת מספיקה כדי להתחיל.","Nothing logged yet today. One photo is enough to start."):OXL("לא נרשם אוכל ביום הזה.","No food was logged on this day.");
@@ -2579,23 +2580,29 @@ function snapLine(day,T,k=sel,h=new Date().getHours()){const t=dayTot(day),kr=T.
   const kLow=kr>T.k*.08,pLow=pr>T.p*.08;
   if(!kLow&&!pLow)return OXL("הגעת ליעד של היום. יפה מאוד.","You hit today's goal. Nice work.");
   if(!now)return OXL(`היום הזה נסגר עם ${K} קק״ל פחות מהיעד${pLow?` ו-${P} ג׳ חלבון פחות`:""}.`,`This day ended ${K} kcal${pLow?` and ${P} g protein`:""} short of your goal.`);
+  /* named foods and bigger portions only for prof.snap===true (gaining); everyone else is pointed back to their own menu */
+  if(prof.snap!==true){const wh=one1=>one1?OXL("בארוחה האחרונה","at your last meal"):OXL("בארוחה הבאה","at your next meal"),W=wh(left.length===1);
+    if(!nx)return pLow&&kLow?OXL(`נשארו ${K} קק״ל ו-${P} ג׳ חלבון עד היעד של היום.`,`${K} kcal and ${P} g protein left to today's goal.`):pLow?OXL(`הקלוריות ביעד, חסרים ${P} ג׳ חלבון.`,`Calories are on goal, protein is ${P} g short.`):OXL(`${T.p?"החלבון ביעד, ":""}נשארו ${K} קק״ל עד היעד של היום.`,`${T.p?"Protein is on goal, ":""}${K} kcal left to today's goal.`);
+    const part=left.length/reqMeals().length;
+    if(pLow&&pr>T.p*(part+.08))return OXL(`החלבון נמוך עד עכשיו, חסרים ${P} ג׳. ${W} כדאי לבחור מהתפריט אפשרות עם הרבה חלבון.`,`Protein is low so far, ${P} g to go. Pick a high-protein option from your menu ${W}.`);
+    return OXL(`בקצב טוב. נשארו ${K} קק״ל${pLow?` ו-${P} ג׳ חלבון`:""}.`,`Right on pace. ${K} kcal${pLow?` and ${P} g protein`:""} left.`)}
   if(!kLow)return OXL(`הקלוריות בסדר, חסרים ${P} ג׳ חלבון. עוף, דג או שייק יסגרו את זה.`,`Calories are fine, but you are ${P} g short on protein. Chicken, fish or a shake will close it.`);
-  if(!pLow)return OXL(`החלבון מצוין, חסרות ${K} קק״ל. להוסיף אורז, תפוח אדמה או לחם.`,`Protein is done, but you are ${K} kcal short. Add rice, potatoes or bread.`);
+  if(!pLow)return OXL(`${T.p?"החלבון מצוין, ":""}חסרות ${K} קק״ל. להוסיף אורז, תפוח אדמה או לחם.`,`Protein is done, but you are ${K} kcal short. Add rice, potatoes or bread.`);
   if(!nx)return OXL(`חסרות ${K} קק״ל ו-${P} ג׳ חלבון. שייק לפני השינה יעזור לסגור את הפער.`,`Still ${K} kcal and ${P} g protein short. A shake before bed will help close the gap.`);
   /* behind = eaten less than what the finished part of the day should hold */
   const sh={b:.28,l:.3,s:.14,d:.28},all=reqMeals(),w=m=>sh[m.id]||1/all.length,per=left.reduce((s,m)=>s+w(m),0)/all.reduce((s,m)=>s+w(m),0),kB=kr>T.k*(per+.08),pB=pr>T.p*(per+.08),one=left.length===1,big=one?sMeal(nx):null;
-  if(kB&&pB)return OXL(`הקלוריות והחלבון נמוכים עד עכשיו. ${one?`בארוחת ${big} כדאי מנה כפולה של חלבון ופחמימה טובה.`:"בארוחה הבאה כדאי מנה גדולה עם הרבה חלבון."}`,`You are low on calories and protein so far. ${one?`Make ${big} a big one, with a double portion of protein.`:`Make ${sMeal(nx)} a big one, with plenty of protein.`}`);
+  if(kB&&pB)return OXL(`הקלוריות והחלבון נמוכים עד עכשיו. ${one&&big?`בארוחת ${big} כדאי מנה כפולה של חלבון ופחמימה טובה.`:"בארוחה הבאה כדאי מנה גדולה עם הרבה חלבון."}`,`You are low on calories and protein so far. ${one?`Make ${big} a big one, with a double portion of protein.`:`Make ${sMeal(nx)} a big one, with plenty of protein.`}`);
   if(pB)return OXL(`החלבון נמוך עד עכשיו, חסרים ${P} ג׳. בארוחה הבאה להתחיל מהחלבון.`,`You are low on protein so far, ${P} g to go. Pick the protein first at ${sMeal(nx)}.`);
   if(kB)return OXL(`החלבון בקצב טוב, הקלוריות נמוכות. להוסיף פחמימה בארוחה הבאה.`,`Protein is on pace, calories are low. Add a real carb at ${sMeal(nx)}.`);
   return OXL(`בקצב טוב. נשארו ${K} קק״ל ו-${P} ג׳ חלבון.`,`Right on pace. ${K} kcal and ${P} g protein left for ${one?big:"the rest of the day"}.`)}
-function snapCard(day){const T=snapT(),L=reqMeals(),n=mealsCount(day);
-  return `<section class="trk" id="trk" aria-label="${OXL("האוכל היום","Food today")}"><div class="trk-h"><b>${sel===TODAY?OXL("האוכל היום","Food today"):OXL("האוכל","Food")+" · "+fmt(sel)}</b><small>${n}/${L.length} ${OXL("ארוחות","meals")}</small></div>
-  ${snapBars(dayTot(day),T)}<p class="trk-s">${esc(snapLine(day,T))}</p>
+function snapCard(day,k=sel){const T=snapT(),L=reqMeals(),n=mealsCount(day);
+  return `<section class="trk" aria-label="${OXL("האוכל היום","Food today")}"><div class="trk-h"><b>${k===TODAY?OXL("האוכל היום","Food today"):OXL("האוכל","Food")+" · "+fmt(k)}</b><small>${n}/${L.length} ${OXL("ארוחות","meals")}</small></div>
+  ${snapBars(dayTot(day),T)}<p class="trk-s">${esc(snapLine(day,T,k))}</p>
   <button type="button" class="snb" data-snap="open">${SNI.cam}${OXL("צילום האוכל","Snap your food")}</button><button type="button" class="snl" data-snap="type">${OXL("לכתוב במקום לצלם","Type it instead")}</button></section>`}
 
 let SNP=null;
 /* the meal this photo most likely belongs to: by the hour, skipping what is already logged */
-function snapGuess(){const day=getDay(sel),L=meals(),h=new Date().getHours()+new Date().getMinutes()/60,by=sel!==TODAY?null:h<11?"b":h<15.5?"l":h<18.5?"s":"d",g=L.find(m=>m.id===by);if(g&&!mealDone(day,g))return g.id;
+function snapGuess(){const day=getDay(sel),L=meals(),h=new Date().getHours()+new Date().getMinutes()/60,by=sel!==TODAY?null:h<11?"b":h<15.5?"l":h<18.5?"s":"d",at=id=>L.find(m=>m.id===id),g=by==="b"&&h>=10&&at("b")&&mealDone(day,at("b"))&&at("s1")||at(by)||(by==="s"&&(at("s2")||at("s1")));if(g&&!mealDone(day,g))return g.id;if(g&&g.id==="d"&&at("e")&&!mealDone(day,at("e")))return "e";
   const i=g?L.indexOf(g):-1,nx=L.slice(i+1).find(m=>!mealDone(day,m))||L.find(m=>!mealDone(day,m));return sel===TODAY&&g?g.id:(nx||L[L.length-1]).id}
 function snapRecent(){const o=[],seen=new Set();for(let i=0;i<21&&o.length<3;i++){const d=days[addDays(TODAY,-i)];if(!d||!d.meals)continue;for(const y of Object.values(d.meals))for(const f of ((y&&y.food)||[]).slice().reverse())if(f.snap&&f.its&&!seen.has(f.n)&&o.length<3){seen.add(f.n);o.push(f)}}return o}
 const snapSum=()=>sumF(SNP.its.map(i=>nut(i.per,i.g)));
@@ -2639,7 +2646,7 @@ function snapClick(ev){const b=ev.target.closest("button");if(!b||!SNP)return;co
     e.querySelector(`[data-sig="${x}"]`).textContent=`${i.g} ${OXL("ג׳","g")}`;e.querySelector(`[data-sik="${x}"]`).textContent=i.g?`${sNum(n.k)} ${OXL("קק״ל","kcal")} · ${sNum(n.p)} ${OXL("ג׳ חלבון","g protein")}`:OXL("לא ייספר","Won't be counted");["k","p","c","f"].forEach(k=>{e.querySelector(`[data-sv="${k}"]`).textContent=sNum(t[k])});$("snSv").disabled=!S.its.some(z=>z.g>0);return}
   const a=D.snap;if(a==="close")snapClose();else if(a==="run"){S.ans=[];snapRun()}else if(a==="skip")snapNext();else if(a==="back"){S.qi--;snapDraw()}else if(a==="save"){b.disabled=true;snapSave()}else if(a==="again"){const bk=S.back;snapOpen();SNP.back=bk}}
 function snapNext(){const S=SNP;if(S.qi<S.ask.length-1){S.qi++;snapDraw();return}S.ans=S.ask.map((q,i)=>({q:q.q,a:S.pick[i]})).filter(z=>z.a);S.ask=[];if(S.ans.length)snapRun();else{S.step="res";snapDraw()}}
-document.addEventListener("click",ev=>{const b=ev.target.closest("#trk [data-snap]");if(b)snapOpen(b.dataset.snap==="type")});
+document.addEventListener("click",ev=>{const b=ev.target.closest(".trk [data-snap]");if(b&&b.closest("#v-menu"))sel=TODAY;if(b)snapOpen(b.dataset.snap==="type")});
 document.addEventListener("keydown",ev=>{if(!SNP)return;if(ev.key==="Escape")snapClose();else if(ev.key==="Tab"){const f=[...$("snap").querySelectorAll("button:not([disabled]),textarea,input")],a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
 /*SNAP-END*/
 
@@ -2939,6 +2946,7 @@ function renderMenu(){const mn=prof.menu;
   if(!mn){$("v-menu").innerHTML=`<div class="sh"><h2>התפריט</h2></div><div class="card"><div class="empty">בתכנית שלך אין כרגע תפריט</div></div>`;return}
   const li=a=>a.map(([t,d])=>`<li>${esc(t)}${d?` <small>· ${esc(d)}</small>`:""}</li>`).join("");
   $("v-menu").innerHTML=`<div class="sh"><h2>התפריט שלך</h2><span>מאת טל</span></div>
+  ${snapOk()?snapCard(getDay(TODAY),TODAY):""}
   ${isPaused()?`<div class="card pausebn"><b>החשבון שלך בהשהיה</b><span>אפשר לצפות בתפריט. לחידוש הליווי המלא, דברו עם טל.</span></div>`:""}
   ${meals().some(isMixMeal)&&!isPaused()?`<button class="card recbtn" type="button" id="menuRec"><b>מפענח מתכונים</b><small>כותבים מתכון במילים, מקבלים קלוריות, חלבון וכמה לאכול בצהריים ובערב</small></button>`:""}
   ${(mn.goals||[]).length?`<div class="goal">${mn.goals.map(([v,l])=>`<div><b>${nrIso(esc(v))}</b><small>${esc(l)}</small></div>`).join("")}</div>`:""}
